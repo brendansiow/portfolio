@@ -185,7 +185,17 @@
 			"id": "feedme-payments",
 			"title": "Payments for everyday commerce",
 			"description": "Built a unified payment checkout for POS, kiosks, and online ordering across five markets, integrating more than 12 acquirers and simplifying merchant onboarding.",
-			"technologies": ["Golang"],
+			"technologies": [
+				"Golang",
+				"Flutter",
+				"Vue",
+				"Node.js",
+				"MongoDB",
+				"Grafana",
+				"ClickHouse",
+				"Claude Code",
+				"Codex"
+			],
 			"liveUrl": "https://www.feedme.ai/",
 			"logoUrl": "assets/logos/feedme.png",
 			"featured": true,

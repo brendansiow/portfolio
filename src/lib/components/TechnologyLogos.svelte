@@ -6,6 +6,13 @@
 	const logos: Record<string, string> = {
 		Golang: 'technologies/go',
 		Flutter: 'skills/flutter',
+		Vue: 'technologies/vuedotjs',
+		'Node.js': 'technologies/nodedotjs',
+		MongoDB: 'technologies/mongodb',
+		Grafana: 'technologies/grafana',
+		ClickHouse: 'technologies/clickhouse',
+		'Claude Code': 'technologies/claudecode-color',
+		Codex: 'technologies/codex-color',
 		OpenSearch: 'technologies/opensearch',
 		Kubernetes: 'skills/kubernetes',
 		'Next.js': 'technologies/nextdotjs',
@@ -59,6 +66,17 @@
 	}
 	:global(.case-bottom) .technology-logos {
 		margin-top: 0;
+	}
+	.technology-logos:has(li:nth-child(9)) {
+		/* Fit nine 20px icons in one row when there's room for eight gaps. */
+		column-gap: clamp(6px, (100% - 180px) / 8, 14px);
+	}
+	@container (width < 228px) {
+		.technology-logos:has(li:nth-child(9)) {
+			display: grid;
+			grid-template-columns: repeat(5, 20px);
+			gap: 8px 14px;
+		}
 	}
 	li {
 		display: flex;

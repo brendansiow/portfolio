@@ -545,6 +545,7 @@ p {
 	margin: 18px 0 0;
 }
 .case-bottom {
+	container-type: inline-size;
 	margin-top: auto;
 	padding-top: 24px;
 }
