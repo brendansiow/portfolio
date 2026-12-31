@@ -437,7 +437,7 @@
 	.project {
 		display: flex;
 		flex-direction: column;
-		padding: 18px;
+		padding: 12px 14px;
 		min-height: 180px;
 	}
 	.project p {
@@ -446,7 +446,7 @@
 		line-height: 1.55;
 	}
 	.project .pills {
-		margin-bottom: 10px;
+		margin-block: 8px;
 	}
 	.project-link {
 		display: inline-flex;
