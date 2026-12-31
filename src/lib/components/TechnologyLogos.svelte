@@ -11,11 +11,10 @@
 		MongoDB: 'technologies/mongodb',
 		OpenSearch: 'technologies/opensearch',
 		Kubernetes: 'skills/kubernetes',
-		Datadog: 'technologies/datadog',
 		PostgreSQL: 'skills/postgresql',
-		'Azure Event Hubs': 'technologies/azure-event-hubs',
 		React: 'skills/react',
 		MySQL: 'skills/mysql',
+		Java: 'skills/java',
 		'Spring Boot': 'technologies/springboot',
 		Hibernate: 'skills/hibernate',
 		Jenkins: 'skills/jenkins',
@@ -39,7 +38,7 @@
 		{#each visibleTechnologies as technology (technology)}
 			<li title={technology}>
 				<img
-					class:muted-brand={['NGXS', 'OpenSearch', 'Datadog'].includes(technology)}
+					class:muted-brand={technology === 'NGXS' || technology === 'OpenSearch'}
 					src={`${base}/assets/${logos[technology]}.svg`}
 					alt={technology}
 					width={technology === 'NGXS' ? 40 : 20}
