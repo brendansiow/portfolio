@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { PersonalInfo } from '$lib/types';
-	import { ArrowUpRight } from 'lucide-svelte';
+	import { ArrowUpRight, Github, Linkedin } from 'lucide-svelte';
 	let { data }: { data: PersonalInfo } = $props();
 </script>
 
@@ -11,10 +11,10 @@
 			<h2>Let’s build<br />something useful.</h2>
 			<p>Have a project, a role, or a question in mind? Let’s talk.</p>
 			<div class="contact-links">
-				<a href={data.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a
-					href={data.github}
-					target="_blank"
-					rel="noopener noreferrer">GitHub ↗</a
+				<a href={data.linkedin} target="_blank" rel="noopener noreferrer"
+					><Linkedin size={16} aria-hidden="true" />LinkedIn</a
+				><a href={data.github} target="_blank" rel="noopener noreferrer"
+					><Github size={16} aria-hidden="true" />GitHub</a
 				>
 			</div>
 			<span class="contact-email">{data.email}</span>

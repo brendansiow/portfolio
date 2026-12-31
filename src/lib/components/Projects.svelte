@@ -3,7 +3,7 @@
 	import CompanyLogo from '$lib/components/CompanyLogo.svelte';
 	import TechnologyLogos from '$lib/components/TechnologyLogos.svelte';
 	import type { Project } from '$lib/types';
-	import { ArrowUpRight, ChevronDown } from 'lucide-svelte';
+	import { ArrowUpRight, ChevronDown, Github } from 'lucide-svelte';
 	let { data }: { data: Project[] } = $props();
 	const featured = $derived(data.filter((project) => project.featured));
 	const mobileProjects = $derived(data.filter((project) => project.apps?.length));
@@ -83,7 +83,10 @@
 									target="_blank"
 									rel="noopener noreferrer"
 									aria-label={`${project.title}: source code (opens in a new tab)`}
-									>Source code <ArrowUpRight size={16} aria-hidden="true" /></a
+									><Github size={16} aria-hidden="true" />Source code <ArrowUpRight
+										size={16}
+										aria-hidden="true"
+									/></a
 								>{/if}{#if project.storeUrl}<a
 									href={project.storeUrl}
 									target="_blank"

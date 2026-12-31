@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { portfolioData, resumeProjects } from '$lib/data';
+	import { Github, Globe, Linkedin } from 'lucide-svelte';
 	import type { WorkExperience } from '$lib/types';
 
 	const {
@@ -62,11 +63,15 @@
 				</address>
 			</div>
 			<nav aria-label="Professional links">
-				<a href={person.website}>Portfolio</a>
+				<a href={person.website}><Globe size={11} aria-hidden="true" />Portfolio</a>
 				<a href={person.linkedin}
-					>{person.linkedin.replace('https://www.', '').replace(/\/$/, '')}</a
+					><Linkedin size={11} aria-hidden="true" />{person.linkedin
+						.replace('https://www.', '')
+						.replace(/\/$/, '')}</a
 				>
-				<a href={person.github}>{person.github.replace('https://', '')}</a>
+				<a href={person.github}
+					><Github size={11} aria-hidden="true" />{person.github.replace('https://', '')}</a
+				>
 			</nav>
 		</header>
 		<p class="summary">{resume.summary}</p>
@@ -238,6 +243,14 @@
 	}
 	nav {
 		margin-top: 7pt;
+	}
+	nav a {
+		display: inline-flex;
+		align-items: center;
+		gap: 4pt;
+	}
+	nav svg {
+		flex-shrink: 0;
 	}
 	.summary {
 		margin-top: 15pt;
