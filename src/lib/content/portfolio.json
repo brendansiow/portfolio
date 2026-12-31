@@ -426,7 +426,7 @@
 		},
 		{
 			"category": "Data & Observability",
-			"skills": ["SQL", "PostgreSQL", "MySQL", "MongoDB", "Redis", "OpenSearch", "OpenTelemetry"]
+			"skills": ["SQL", "MongoDB", "Redis", "OpenSearch", "OpenTelemetry"]
 		},
 		{
 			"category": "Frontend & Mobile",
