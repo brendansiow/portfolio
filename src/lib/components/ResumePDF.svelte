@@ -247,7 +247,7 @@
 		line-height: 1.46;
 	}
 	section {
-		margin-top: 23pt;
+		margin-top: 21pt;
 	}
 	h2 {
 		font: 700 9.5pt/1.25 var(--mono);

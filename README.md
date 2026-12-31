@@ -10,11 +10,13 @@ Senior software engineer at FeedMe, building payments and merchant systems acros
 
 ## 🚀 Selected Work
 
-| Project                          | Stack                                          | Context                                         |
-| -------------------------------- | ---------------------------------------------- | ----------------------------------------------- |
-| MB.OS Data Registry              | Golang, OpenSearch, Kubernetes, Azure EventHub | EU Data Act compliance, metadata governance     |
-| Revenue Monster Payment Platform | Golang, Echo, Next.js                          | Payment gateway, Apple Pay, Google Pay          |
-| iFAST Global Markets             | Flutter, Spring Boot, Jenkins                  | Regional investment app, CI/CD, mobile delivery |
+| Project                          | Stack                                              | Context                                         |
+| -------------------------------- | -------------------------------------------------- | ----------------------------------------------- |
+| FeedMe POS payment integration   | Golang, Flutter, Vue, Node.js, MongoDB, ISO 8583   | 12+ payment acquirers, QR, terminals, SoftPOS   |
+| MB.OS Data Registry              | Golang, OpenSearch, Kubernetes, Azure EventHub     | EU Data Act compliance, metadata governance     |
+| Revenue Monster Payment Platform | Golang, Echo, React, gRPC, Alibaba Cloud           | Payment gateway, Apple Pay, Google Pay          |
+| iFAST Global Markets             | Flutter, React Native, Spring Boot, Jenkins        | Regional investment app, CI/CD, mobile delivery |
+| Topdeck                          | Kotlin Multiplatform, SwiftUI, SvelteKit, Supabase | Offline-first Pokémon TCG tournament journal    |
 
 ## 🏆 Recognition
 

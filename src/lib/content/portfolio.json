@@ -30,19 +30,20 @@
 			"companyUrl": "https://www.feedme.ai/",
 			"companyLogo": "assets/logos/feedme.png",
 			"earlyCareer": false,
-			"technologies": ["ISO 8583", "Redis", "OpenTelemetry"],
+			"technologies": ["ISO 8583", "Redis", "OpenTelemetry", "TypeScript", "Hermes", "MCP"],
 			"description": [
 				"Build payment systems for F&B merchants in Malaysia, Singapore, Thailand, Indonesia, and Australia.",
-				"Integrated more than 12 payment acquirers across QR payments, online checkout, card terminals and SoftPOS. Used ISO 8583 for card transaction messages.",
+				"Integrated more than 12 payment acquirers, including Maybank, NETS, Fiuu, Ksher and Tyro, across QR payments, online checkout, card terminals and SoftPOS. Used ISO 8583 for card transaction messages.",
 				"Designed a unified checkout model across point-of-sale systems, kiosks, and online ordering.",
 				"Automated merchant onboarding with dynamic forms, e-signatures, document checks, and PDF agreements.",
 				"Built a merchant financing platform covering ledgers, repayments, settlement, and AI underwriting; the platform is pre-launch.",
-				"Built a payment agent that helps the operations team investigate payment issues directly in chat."
+				"Built a Payment Agent on Hermes with plugins and MCP integrations so the operations team can investigate live payment issues across channels in chat."
 			],
 			"resumeHighlights": [
 				"Designed a shared checkout model for point-of-sale systems, self-service kiosks and online orders in Malaysia, Singapore, Thailand, Indonesia and Australia.",
-				"Integrated more than 12 payment acquirers for QR payments, online checkout, terminals and SoftPOS. Used ISO 8583 for card transaction messages.",
+				"Integrated more than 12 payment acquirers including Maybank, NETS, Fiuu, Ksher and Tyro for QR, online checkout, terminals and SoftPOS, using ISO 8583 card messages.",
 				"Automated merchant onboarding with dynamic forms, document checks, electronic signatures and PDF agreement generation.",
+				"Built a Payment Agent on Hermes with plugins and MCP integrations so operations can investigate live payment issues across channels in chat.",
 				"Built ledger, repayment and settlement workflows for a pre-launch merchant financing platform with AI-assisted underwriting."
 			]
 		},
@@ -59,7 +60,7 @@
 				"Contributed to EU Data Act compliance through legal metadata and data classification.",
 				"Maintained OpenSearch services that let engineering teams search more than 100 million records."
 			],
-			"technologies": ["Hugo Docs", "AWS", "Terraform", "Helm"],
+			"technologies": ["Hugo Docs", "AWS", "Terraform", "Helm", "Datadog"],
 			"earlyCareer": false,
 			"resumeHighlights": [
 				"Maintained OpenSearch services that let teams search more than 100 million records for the Mercedes-Benz Operating System (MB.OS).",
@@ -81,7 +82,7 @@
 				"Maintained the Open API and integration documentation, and supported merchants with technical issues.",
 				"Built a low-code checkout button to simplify payment integration."
 			],
-			"technologies": ["gRPC", "Alibaba Cloud"],
+			"technologies": ["gRPC", "Alibaba Cloud", "Next.js", "Mailjet"],
 			"earlyCareer": false,
 			"companyLogoDark": "assets/logos/revenue-monster-dark.png",
 			"resumeHighlights": [
@@ -107,8 +108,8 @@
 			"technologies": ["React Native", "React", "Angular", "Firebase"],
 			"earlyCareer": false,
 			"resumeHighlights": [
-				"Led the iFAST Singapore mobile app revamp and maintained subsequent releases. Promoted to Senior IT Specialist in April 2023.",
-				"Maintained the iFAST Global Markets app for Hong Kong in React Native and built reusable Flutter components for FSMOne.",
+				"Led the iFAST Singapore app revamp and maintained its releases. Promoted to Senior IT Specialist in April 2023.",
+				"Maintained the Hong Kong iFAST Global Markets app in React Native and built reusable Flutter components for FSMOne.",
 				"Developed mobile APIs with Java and Spring Boot and automated builds for iFAST Global Markets across the App Store, Google Play and Huawei AppGallery."
 			]
 		},
@@ -429,7 +430,19 @@
 	"skills": [
 		{
 			"category": "Backend & APIs",
-			"skills": ["Golang", "Node.js", "Java", "Spring Boot", "gRPC", "Echo", "Microservices"]
+			"skills": [
+				"Golang",
+				"Node.js",
+				"Java",
+				"Spring Boot",
+				"gRPC",
+				"Echo",
+				"Microservices",
+				"Claude Code",
+				"OpenAI Codex",
+				"Hermes",
+				"MCP"
+			]
 		},
 		{
 			"category": "Data & Observability",
@@ -437,7 +450,16 @@
 		},
 		{
 			"category": "Frontend & Mobile",
-			"skills": ["Flutter", "React Native", "React", "Vue", "Angular", "SvelteKit", "TypeScript"]
+			"skills": [
+				"Flutter",
+				"React Native",
+				"React",
+				"Vue",
+				"Angular",
+				"Next.js",
+				"SvelteKit",
+				"TypeScript"
+			]
 		},
 		{
 			"category": "Infrastructure & Delivery",
@@ -448,6 +470,8 @@
 				"Terraform",
 				"AWS",
 				"Azure Event Hubs",
+				"Alibaba Cloud",
+				"Datadog",
 				"CI/CD",
 				"Jenkins",
 				"Firebase"
