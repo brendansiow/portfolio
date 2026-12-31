@@ -10,13 +10,13 @@ Senior software engineer at FeedMe, building payments and merchant systems acros
 
 ## 🚀 Selected Work
 
-| Project                          | Stack                                              | Context                                         |
-| -------------------------------- | -------------------------------------------------- | ----------------------------------------------- |
-| FeedMe POS payment integration   | Golang, Flutter, Vue, Node.js, MongoDB             | 12+ payment acquirers, QR, terminals, SoftPOS   |
-| MB.OS Data Registry              | Golang, OpenSearch, Kubernetes, Azure EventHub     | EU Data Act compliance, metadata governance     |
-| Revenue Monster Payment Platform | Golang, React, Alibaba Cloud                       | Payment gateway, Apple Pay, Google Pay          |
-| iFAST Global Markets             | Flutter, React Native, Jenkins                     | Regional investment app, CI/CD, mobile delivery |
-| Topdeck                          | Kotlin Multiplatform, SwiftUI, SvelteKit, Supabase | Offline-first Pokémon TCG tournament journal    |
+| Project                          | Stack                                              | Context                                       |
+| -------------------------------- | -------------------------------------------------- | --------------------------------------------- |
+| FeedMe POS payment integration   | Golang, Flutter, Vue, Node.js, MongoDB             | 12+ payment acquirers, QR, terminals, SoftPOS |
+| MB.OS Data Registry              | Golang, OpenSearch, Kubernetes, Azure EventHub     | EU Data Act compliance, metadata governance   |
+| Revenue Monster Payment Platform | Golang, React, Alibaba Cloud                       | Payment gateway, Apple Pay, Google Pay        |
+| iFAST Global Markets             | Flutter, React Native, CI/CD                       | Regional investment app, mobile delivery      |
+| Topdeck                          | Kotlin Multiplatform, SwiftUI, SvelteKit, Supabase | Offline-first Pokémon TCG tournament journal  |
 
 ## 🏆 Recognition
 
@@ -126,8 +126,8 @@ supports Escape and active section tracking. Theme preference persists locally,
 and the root canvas uses the current theme to avoid white overscroll flashes.
 
 Career dates, projects, skills, and education were reconciled with the supplied
-LinkedIn profile export. FeedMe is the current employer; the merchant financing
-project is explicitly labelled pre-launch. Edit the shared JSON for future changes.
+LinkedIn profile export. FeedMe is the current employer; the financing project
+is explicitly labelled pre-launch. Edit the shared JSON for future changes.
 
 The short About introduction lives in the hero glass card, before Selected Work.
 Edit `personalInfo.aboutSummary` for the card and `heroSummary` for the headline introduction.

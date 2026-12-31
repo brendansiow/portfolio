@@ -36,7 +36,7 @@
 				"Integrated more than 12 payment acquirers, including Maybank, NETS, Fiuu, Ksher and Tyro, across QR payments, online checkout, card terminals and SoftPOS. Used ISO 8583 for card transaction messages.",
 				"Designed a unified checkout model across point-of-sale systems, kiosks, and online ordering.",
 				"Automated merchant onboarding with dynamic forms, e-signatures, document checks, and PDF agreements.",
-				"Built a merchant financing platform covering ledgers, repayments, settlement, and AI underwriting; the platform is pre-launch.",
+				"Built a financing platform covering ledgers, repayments, settlement, and AI underwriting; the platform is pre-launch.",
 				"Built a Payment Agent on Hermes with plugins and integrations so the operations team can investigate live payment issues across channels in chat."
 			],
 			"resumeHighlights": [
@@ -44,7 +44,7 @@
 				"Integrated more than 12 payment acquirers including Maybank, NETS, Fiuu, Ksher and Tyro for QR, online checkout, terminals and SoftPOS, using ISO 8583 card messages.",
 				"Automated merchant onboarding with dynamic forms, document checks, electronic signatures and PDF agreement generation.",
 				"Built a Payment Agent on Hermes with plugins and integrations so operations can investigate live payment issues across channels in chat.",
-				"Built ledger, repayment and settlement workflows for a pre-launch merchant financing platform with AI-assisted underwriting."
+				"Built ledger, repayment and settlement workflows for a pre-launch financing platform with AI-assisted underwriting."
 			]
 		},
 		{
@@ -199,8 +199,8 @@
 		{
 			"id": "feedme-payments",
 			"employerId": "feedme",
-			"title": "Merchant POS payment integration",
-			"description": "Integrated more than 12 payment acquirers across five markets. Supported QR payments, online checkout, card terminals and SoftPOS, including refunds, webhooks and receipts.",
+			"title": "POS payment integration",
+			"description": "Integrated more than 12 payment acquirers across five markets. Supported QR payments, online checkout, card terminals and SoftPOS, including refunds, webhooks and receipts. Built a Payment Agent on Hermes with plugins and integrations for operations to investigate live payment issues in chat.",
 			"technologies": ["Golang", "Flutter", "Vue", "Node.js", "MongoDB"],
 			"liveUrl": "https://www.feedme.ai/",
 			"logoUrl": "assets/logos/feedme.png",
@@ -208,11 +208,11 @@
 			"includeInResume": false
 		},
 		{
-			"id": "merchant-financing",
+			"id": "financing-platform",
 			"employerId": "feedme",
-			"title": "Merchant financing platform",
-			"description": "Built a merchant financing platform with AI-assisted underwriting, loan ledgers, repayment tracking, and settlement. The platform is pre-launch.",
-			"technologies": ["Golang", "Vue"],
+			"title": "Financing platform",
+			"description": "Built a financing platform with AI-assisted underwriting, loan ledgers, repayment tracking, and settlement. The platform is pre-launch.",
+			"technologies": ["Golang", "Vue", "MongoDB"],
 			"liveUrl": "https://www.feedme.ai/",
 			"logoUrl": "assets/logos/feedme.png",
 			"featured": true,
@@ -300,7 +300,7 @@
 			"employerId": "3",
 			"title": "iFAST Global Markets (IGM)",
 			"description": "Maintained the Hong Kong app in React Native and helped migrate iFAST Global Markets to Flutter. Built Java APIs and automated releases for the App Store, Google Play and Huawei AppGallery.",
-			"technologies": ["Flutter", "React Native", "Java", "Hibernate", "Jenkins", "CI/CD"],
+			"technologies": ["Flutter", "React Native", "Java", "CI/CD"],
 			"liveUrl": "https://www.ifastcorp.com/",
 			"logoUrl": "assets/logos/ifast-wordmark-sharp.png",
 			"featured": false,
