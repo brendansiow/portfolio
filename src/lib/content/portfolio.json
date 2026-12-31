@@ -30,20 +30,20 @@
 			"companyUrl": "https://www.feedme.ai/",
 			"companyLogo": "assets/logos/feedme.png",
 			"earlyCareer": false,
-			"technologies": ["ISO 8583", "Redis", "OpenTelemetry", "TypeScript", "Hermes", "MCP"],
+			"technologies": ["ISO 8583", "Redis", "OpenTelemetry", "TypeScript", "Hermes"],
 			"description": [
 				"Build payment systems for F&B merchants in Malaysia, Singapore, Thailand, Indonesia, and Australia.",
 				"Integrated more than 12 payment acquirers, including Maybank, NETS, Fiuu, Ksher and Tyro, across QR payments, online checkout, card terminals and SoftPOS. Used ISO 8583 for card transaction messages.",
 				"Designed a unified checkout model across point-of-sale systems, kiosks, and online ordering.",
 				"Automated merchant onboarding with dynamic forms, e-signatures, document checks, and PDF agreements.",
 				"Built a merchant financing platform covering ledgers, repayments, settlement, and AI underwriting; the platform is pre-launch.",
-				"Built a Payment Agent on Hermes with plugins and MCP integrations so the operations team can investigate live payment issues across channels in chat."
+				"Built a Payment Agent on Hermes with plugins and integrations so the operations team can investigate live payment issues across channels in chat."
 			],
 			"resumeHighlights": [
 				"Designed a shared checkout model for point-of-sale systems, self-service kiosks and online orders in Malaysia, Singapore, Thailand, Indonesia and Australia.",
 				"Integrated more than 12 payment acquirers including Maybank, NETS, Fiuu, Ksher and Tyro for QR, online checkout, terminals and SoftPOS, using ISO 8583 card messages.",
 				"Automated merchant onboarding with dynamic forms, document checks, electronic signatures and PDF agreement generation.",
-				"Built a Payment Agent on Hermes with plugins and MCP integrations so operations can investigate live payment issues across channels in chat.",
+				"Built a Payment Agent on Hermes with plugins and integrations so operations can investigate live payment issues across channels in chat.",
 				"Built ledger, repayment and settlement workflows for a pre-launch merchant financing platform with AI-assisted underwriting."
 			]
 		},
@@ -82,7 +82,7 @@
 				"Maintained the Open API and integration documentation, and supported merchants with technical issues.",
 				"Built a low-code checkout button to simplify payment integration."
 			],
-			"technologies": ["gRPC", "Alibaba Cloud", "Next.js", "Mailjet"],
+			"technologies": ["Alibaba Cloud", "Next.js", "Mailjet"],
 			"earlyCareer": false,
 			"companyLogoDark": "assets/logos/revenue-monster-dark.png",
 			"resumeHighlights": [
@@ -102,7 +102,7 @@
 			"description": [
 				"Maintained the iFAST Global Markets app for Hong Kong in React Native and helped migrate FSMOne and iFAST Global Markets to Flutter.",
 				"Led the iFAST Singapore mobile app revamp and maintained its subsequent releases.",
-				"Built intranet applications with Angular and Java Spring Boot, plus mobile APIs for iFAST Singapore.",
+				"Built intranet applications with Angular and Java, plus mobile APIs for iFAST Singapore.",
 				"Promoted to Senior IT Specialist in April 2023."
 			],
 			"technologies": ["React Native", "React", "Angular", "Firebase"],
@@ -110,7 +110,7 @@
 			"resumeHighlights": [
 				"Led the iFAST Singapore app revamp and maintained its releases. Promoted to Senior IT Specialist in April 2023.",
 				"Maintained the Hong Kong iFAST Global Markets app in React Native and built reusable Flutter components for FSMOne.",
-				"Developed mobile APIs with Java and Spring Boot and automated builds for iFAST Global Markets across the App Store, Google Play and Huawei AppGallery."
+				"Developed mobile APIs with Java and automated builds for iFAST Global Markets across the App Store, Google Play and Huawei AppGallery."
 			]
 		},
 		{
@@ -234,7 +234,7 @@
 			"employerId": "2",
 			"title": "Revenue Monster Payment Platform",
 			"description": "Enhanced merchant tools and gateway integrations, including e-wallets, Apple Pay, Google Pay, reporting, and a low-code checkout flow.",
-			"technologies": ["Golang", "Echo", "React", "Kubernetes", "MySQL"],
+			"technologies": ["Golang", "React", "Kubernetes", "MySQL"],
 			"liveUrl": "https://www.revenuemonster.my/",
 			"storeUrl": "https://play.google.com/store/apps/details?id=my.revenuemonster.merchant",
 			"logoUrl": "assets/logos/revenue-monster.png",
@@ -299,16 +299,8 @@
 			"id": "3",
 			"employerId": "3",
 			"title": "iFAST Global Markets (IGM)",
-			"description": "Maintained the Hong Kong app in React Native and helped migrate iFAST Global Markets to Flutter. Built Java Spring Boot APIs and automated releases for the App Store, Google Play and Huawei AppGallery.",
-			"technologies": [
-				"Flutter",
-				"React Native",
-				"Java",
-				"Spring Boot",
-				"Hibernate",
-				"Jenkins",
-				"CI/CD"
-			],
+			"description": "Maintained the Hong Kong app in React Native and helped migrate iFAST Global Markets to Flutter. Built Java APIs and automated releases for the App Store, Google Play and Huawei AppGallery.",
+			"technologies": ["Flutter", "React Native", "Java", "Hibernate", "Jenkins", "CI/CD"],
 			"liveUrl": "https://www.ifastcorp.com/",
 			"logoUrl": "assets/logos/ifast-wordmark-sharp.png",
 			"featured": false,
@@ -430,19 +422,7 @@
 	"skills": [
 		{
 			"category": "Backend & APIs",
-			"skills": [
-				"Golang",
-				"Node.js",
-				"Java",
-				"Spring Boot",
-				"gRPC",
-				"Echo",
-				"Microservices",
-				"Claude Code",
-				"OpenAI Codex",
-				"Hermes",
-				"MCP"
-			]
+			"skills": ["Golang", "Node.js", "Java", "Claude Code", "OpenAI Codex", "Hermes"]
 		},
 		{
 			"category": "Data & Observability",
@@ -450,16 +430,7 @@
 		},
 		{
 			"category": "Frontend & Mobile",
-			"skills": [
-				"Flutter",
-				"React Native",
-				"React",
-				"Vue",
-				"Angular",
-				"Next.js",
-				"SvelteKit",
-				"TypeScript"
-			]
+			"skills": ["Flutter", "React Native", "React", "Vue", "SvelteKit"]
 		},
 		{
 			"category": "Infrastructure & Delivery",
@@ -472,9 +443,7 @@
 				"Azure Event Hubs",
 				"Alibaba Cloud",
 				"Datadog",
-				"CI/CD",
-				"Jenkins",
-				"Firebase"
+				"Jenkins"
 			]
 		},
 		{

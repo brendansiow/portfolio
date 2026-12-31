@@ -16,7 +16,6 @@
 		'React Native': 'skills/react',
 		MySQL: 'skills/mysql',
 		Java: 'skills/java',
-		'Spring Boot': 'technologies/springboot',
 		Hibernate: 'skills/hibernate',
 		Jenkins: 'skills/jenkins',
 		'Angular 8': 'skills/angular',

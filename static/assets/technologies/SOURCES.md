@@ -5,7 +5,7 @@ OpenSearch and NGXS are brightened on dark surfaces for visibility.
 
 - The Simple Icons assets in this directory cover Go, Vue, Node.js, MongoDB,
   Flutter, OpenSearch, Kubernetes, Spring,
-  Spring Boot, Hibernate, Jenkins, Angular, Svelte, TypeScript, Tailwind CSS,
+  Hibernate, Jenkins, Angular, Svelte, TypeScript, Tailwind CSS,
   Kotlin, Swift, Jetpack Compose, and Supabase. SVGs are from
   `https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/`.
   Simple Icons assets use CC0. Brand names and marks belong to their owners.
@@ -20,4 +20,4 @@ OpenSearch and NGXS are brightened on dark surfaces for visibility.
 - NG-ZORRO uses its official mark.
   https://ng.ant.design/assets/img/logo.svg
 
-Echo, SQL, CI/CD, and Provider have no displayed logo. Unmapped technologies are omitted.
+SQL, CI/CD, and Provider have no displayed logo. Unmapped technologies are omitted.

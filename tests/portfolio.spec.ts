@@ -155,7 +155,7 @@ test('company logos load and typography follows the monochrome design', async ({
 		});
 		const logos = card.locator('.technology-logos');
 		const visibleTechnologies = project.technologies.filter(
-			(technology) => !['Echo', 'SQL', 'CI/CD', 'Provider'].includes(technology)
+			(technology) => !['SQL', 'CI/CD', 'Provider'].includes(technology)
 		);
 		await expect(logos).toHaveCount(visibleTechnologies.length ? 1 : 0);
 		if (visibleTechnologies.length) await expect(logos).toHaveText('');
