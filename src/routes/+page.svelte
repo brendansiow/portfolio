@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { portfolioData } from '$lib/data';
+	import { theme } from '$lib/theme';
 	import Navigation from '$lib/components/Navigation.svelte';
 	import Hero from '$lib/components/Hero.svelte';
 	import Projects from '$lib/components/Projects.svelte';
@@ -15,7 +16,7 @@
 	<Hero
 		data={portfolioData.personalInfo}
 		experience={portfolioData.workExperience}
-		resumeFilename={portfolioData.resume.filename}
+		resumeFilename={portfolioData.resume.filenames[$theme]}
 	/>
 	<section id="projects" tabindex="-1"><Projects data={portfolioData.projects} /></section>
 	<section id="experience" tabindex="-1">

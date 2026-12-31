@@ -27,6 +27,7 @@ export interface WorkExperience {
 	duration: string;
 	location: string;
 	description: string[];
+	resumeHighlights?: string[];
 	technologies: string[];
 	companyUrl?: string;
 	companyLogo?: string;
@@ -63,6 +64,7 @@ export interface Project {
 	apps?: ProjectApp[];
 	featured: boolean;
 	includeInResume: boolean;
+	resumeDescription?: string;
 }
 
 export interface Education {
@@ -91,7 +93,7 @@ export interface Skill {
 
 export interface PortfolioData {
 	personalInfo: PersonalInfo;
-	resume: { filename: string };
+	resume: { filenames: Record<'light' | 'dark', string>; specialty: string; summary: string };
 	workExperience: WorkExperience[];
 	projects: Project[];
 	education: Education[];
@@ -101,6 +103,7 @@ export interface PortfolioData {
 }
 export interface Activity {
 	id: string;
+	resumeDescription?: string;
 	title: string;
 	category: string;
 	achievement: string;

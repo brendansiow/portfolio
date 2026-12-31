@@ -1,8 +1,9 @@
 #!/usr/bin/env node
-// Separate dark resume renderer. prepare:resume publishes only the finished PDF.
+// Separate resume renderer. prepare:resume publishes only the finished PDF.
 import { spawn } from 'node:child_process';
-import { mkdir, rename, rm } from 'node:fs/promises';
+import { mkdir, rename } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { stripVTControlCharacters } from 'node:util';
 import { chromium } from 'playwright';
 import { flattenResumeBackgrounds } from './flatten-resume-backgrounds.mjs';
 
@@ -43,7 +44,7 @@ try {
 				process.stdout.write(chunk);
 				// CI enables ANSI colors, and a startup line can span multiple chunks.
 				startupOutput += chunk.toString();
-				const plainOutput = startupOutput.replace(/\u001b\[[0-9;]*m/g, '');
+				const plainOutput = stripVTControlCharacters(startupOutput);
 				if (plainOutput.includes('Local:')) {
 					clearTimeout(timeout);
 					ready();
@@ -54,9 +55,9 @@ try {
 	browser = await chromium.launch();
 
 	await mkdir(resolve('private/output'), { recursive: true });
-	{
-		const theme = 'dark';
-		const filename = 'resume.pdf';
+	const outputs = [];
+	for (const theme of ['light', 'dark']) {
+		const filename = theme === 'dark' ? 'resume-dark.pdf' : 'resume.pdf';
 		const output = resolve('private/output', filename);
 		const context = await browser.newContext({
 			colorScheme: theme,
@@ -110,12 +111,15 @@ try {
 				preferCSSPageSize: true,
 				tagged: true
 			});
-			await rename(`${output}.tmp`, output);
-			await rm(resolve('private/output/resume-dark.pdf'), { force: true });
-			console.log(`Resume generated (${theme}): ${output}`);
+			outputs.push(output);
 		} finally {
 			await context.close();
 		}
+	}
+	// Only replace the previous pair once both themes have rendered successfully.
+	for (const output of outputs) {
+		await rename(`${output}.tmp`, output);
+		console.log(`Resume generated: ${output}`);
 	}
 } finally {
 	await browser?.close();

@@ -7,7 +7,7 @@
 		"phone": "+6010-931 9264",
 		"linkedin": "https://www.linkedin.com/in/brendan-siow/",
 		"github": "https://github.com/brendansiow",
-		"website": "https://github.com/brendansiow",
+		"website": "https://brendansiow.github.io/portfolio/",
 		"bio": "I’m a software engineer based in Kuala Lumpur. My work spans payment platforms, automotive data services, and investment apps. I focus on clear interfaces, dependable services, and the details that make software easier to use and maintain.",
 		"profileImage": "https://avatars.githubusercontent.com/u/20613633?v=4",
 		"headline": "Built with intention.",
@@ -37,6 +37,12 @@
 				"Designed a unified checkout model across point-of-sale systems, kiosks, and online ordering.",
 				"Automated merchant onboarding with dynamic forms, e-signatures, document checks, and PDF agreements.",
 				"Built a merchant financing platform covering ledgers, repayments, settlement, and AI underwriting; the platform is pre-launch."
+			],
+			"resumeHighlights": [
+				"Designed a shared checkout model for point-of-sale systems, self-service kiosks and online orders in Malaysia, Singapore, Thailand, Indonesia and Australia.",
+				"Integrated more than 12 payment acquirers to support online checkout, QR payments, card terminals and SoftPOS.",
+				"Automated merchant onboarding with dynamic forms, document checks, electronic signatures and PDF agreement generation.",
+				"Built ledger, repayment and settlement workflows for a pre-launch merchant financing platform with AI-assisted underwriting."
 			]
 		},
 		{
@@ -61,7 +67,12 @@
 				"Vue",
 				"PostgreSQL"
 			],
-			"earlyCareer": false
+			"earlyCareer": false,
+			"resumeHighlights": [
+				"Maintained OpenSearch services that let teams search more than 100 million records for the Mercedes-Benz Operating System (MB.OS).",
+				"Developed the Data Registry and Data Access Manager services so engineering teams could find data and control access to it.",
+				"Helped classify data and record legal metadata to support EU Data Act compliance."
+			]
 		},
 		{
 			"id": "2",
@@ -79,7 +90,12 @@
 			],
 			"technologies": ["Golang", "Echo", "React", "Kubernetes", "MySQL"],
 			"earlyCareer": false,
-			"companyLogoDark": "assets/logos/revenue-monster-dark.png"
+			"companyLogoDark": "assets/logos/revenue-monster-dark.png",
+			"resumeHighlights": [
+				"Integrated Apple Pay, Google Pay and e-wallets into the payment gateway.",
+				"Built a low-code checkout button that merchants could embed in their websites.",
+				"Maintained the merchant and administration portals, the payment API and its documentation. Helped merchants resolve integration issues."
+			]
 		},
 		{
 			"id": "3",
@@ -104,7 +120,12 @@
 				"Jenkins",
 				"Firebase"
 			],
-			"earlyCareer": false
+			"earlyCareer": false,
+			"resumeHighlights": [
+				"Led the iFAST Singapore mobile app revamp and maintained subsequent releases. Promoted to Senior IT Specialist in April 2023.",
+				"Built investment apps in Flutter and React Native, including reusable Flutter components for the FSMOne migration.",
+				"Developed mobile APIs with Java and Spring Boot and automated builds for iFAST Global Markets across the App Store, Google Play and Huawei AppGallery."
+			]
 		},
 		{
 			"id": "tmt360",
@@ -186,7 +207,8 @@
 				}
 			],
 			"featured": false,
-			"includeInResume": false
+			"includeInResume": true,
+			"resumeDescription": "Built an offline-first tournament journal for Pokémon TCG players on iOS, Android and the web. Players can track decks and round results, export shareable recaps and optionally sync journals between iOS and the web."
 		},
 		{
 			"id": "feedme-payments",
@@ -196,7 +218,7 @@
 			"liveUrl": "https://www.feedme.ai/",
 			"logoUrl": "assets/logos/feedme.png",
 			"featured": true,
-			"includeInResume": true
+			"includeInResume": false
 		},
 		{
 			"id": "merchant-financing",
@@ -206,7 +228,7 @@
 			"liveUrl": "https://www.feedme.ai/",
 			"logoUrl": "assets/logos/feedme.png",
 			"featured": true,
-			"includeInResume": true
+			"includeInResume": false
 		},
 		{
 			"id": "1",
@@ -216,7 +238,7 @@
 			"liveUrl": "https://www.mercedes-benz.com.my/",
 			"logoUrl": "assets/logos/mercedes-benz-symbol.png",
 			"featured": true,
-			"includeInResume": true
+			"includeInResume": false
 		},
 		{
 			"id": "2",
@@ -227,7 +249,7 @@
 			"storeUrl": "https://play.google.com/store/apps/details?id=my.revenuemonster.merchant",
 			"logoUrl": "assets/logos/revenue-monster.png",
 			"featured": true,
-			"includeInResume": true,
+			"includeInResume": false,
 			"logoDarkUrl": "assets/logos/revenue-monster-dark.png"
 		},
 		{
@@ -280,7 +302,8 @@
 				}
 			],
 			"featured": false,
-			"includeInResume": false
+			"includeInResume": true,
+			"resumeDescription": "Shipped two apps from a shared Flutter codebase for restaurant operations and procurement. Both are available on Google Play."
 		},
 		{
 			"id": "3",
@@ -290,7 +313,7 @@
 			"liveUrl": "https://www.ifastcorp.com/",
 			"logoUrl": "assets/logos/ifast-wordmark-sharp.png",
 			"featured": false,
-			"includeInResume": true,
+			"includeInResume": false,
 			"apps": [
 				{
 					"name": "iGM",
@@ -326,7 +349,7 @@
 			"liveUrl": "https://www.ifastcorp.com/",
 			"logoUrl": "assets/logos/ifast-wordmark-sharp.png",
 			"featured": false,
-			"includeInResume": true,
+			"includeInResume": false,
 			"apps": [
 				{
 					"name": "FSMOne",
@@ -354,7 +377,7 @@
 			"description": "Built an internal project management application with Angular, Java Spring, Ng-Zorro, and NGXS.",
 			"technologies": ["Angular 8", "Java Spring", "Ng-Zorro", "NGXS"],
 			"featured": false,
-			"includeInResume": true
+			"includeInResume": false
 		},
 		{
 			"id": "6",
@@ -364,7 +387,7 @@
 			"githubUrl": "https://github.com/brendansiow/portfolio",
 			"logoUrl": "assets/logos/github.svg",
 			"featured": false,
-			"includeInResume": true
+			"includeInResume": false
 		}
 	],
 	"education": [
@@ -397,12 +420,7 @@
 		}
 	],
 	"certificates": [
-		{
-			"id": "azure",
-			"name": "Microsoft Azure Cloud",
-			"issuer": "Microsoft",
-			"date": ""
-		}
+		{ "id": "azure", "name": "Microsoft Azure Cloud", "issuer": "Microsoft", "date": "" }
 	],
 	"skills": [
 		{
@@ -428,13 +446,15 @@
 				"Firebase"
 			]
 		},
-		{
-			"category": "Languages",
-			"skills": ["English", "Chinese", "Malay"]
-		}
+		{ "category": "Languages", "skills": ["English", "Chinese", "Malay"] }
 	],
 	"resume": {
-		"filename": "brendan-siow-resume.pdf"
+		"specialty": "Backend & Payments",
+		"filenames": {
+			"light": "brendan-siow-resume.pdf",
+			"dark": "brendan-siow-resume-dark.pdf"
+		},
+		"summary": "I build Go services that let merchants accept payments across five markets. I have over seven years of experience building payment gateways, automotive data services and investment apps."
 	},
 	"activities": [
 		{
@@ -444,6 +464,7 @@
 			"achievement": "Top 6 finalist",
 			"description": "Built an AI-powered interview practice application at Vibathon / VHACK 2025. The team placed among the top six finalists.",
 			"context": "Interview practice with AI-generated feedback",
+			"resumeDescription": "Co-built an interview practice app that gave candidates AI-generated feedback on their answers.",
 			"highlights": ["AI / NLP", "Interview practice", "Team collaboration"],
 			"url": "https://www.linkedin.com/posts/brendan-siow_vibathon-vibathon-vhack-ugcPost-7373208270867456000-REQn"
 		}

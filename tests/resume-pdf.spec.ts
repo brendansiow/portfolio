@@ -1,21 +1,31 @@
 import { test, expect } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { PNG } from 'pngjs';
-import content from '../src/lib/content/portfolio.json' with { type: 'json' };
+import data from '../src/lib/content/portfolio.json' with { type: 'json' };
+import type { PortfolioData } from '../src/lib/types';
 import { readPdf, renderPdfPage, compareSurfaces, OPS } from './pdf-utils';
 
+const content: PortfolioData = data;
 const resumeProjects = content.projects.filter((project) => project.includeInResume);
 const normalize = (text: string) => text.replace(/\s+/g, '');
 
-for (const theme of ['dark']) {
+for (const theme of ['light', 'dark']) {
 	test(`${theme} PDF retains content, links, page geometry and clean surfaces`, async () => {
 		const testInfo = test.info();
-		const bytes = await readFile('private/output/resume.pdf');
+		const filename = theme === 'dark' ? 'resume-dark.pdf' : 'resume.pdf';
+		const bytes = await readFile(`private/output/${filename}`);
 		const doc = await readPdf(bytes);
 		try {
 			const metadata = JSON.parse(await readFile(`.resume-artifacts/${theme}.json`, 'utf8'));
 			expect(doc.numPages, 'Each designed sheet must fit one A4 page').toBe(metadata.length);
-			expect(doc.numPages).toBe(5 + Math.ceil(resumeProjects.length / 8));
+			expect(doc.numPages).toBe(2);
+			expect(bytes.toString('latin1').match(/\/FontName \/[^\s/]+/g)).toEqual(
+				expect.arrayContaining([
+					expect.stringContaining('+Inter-Regular'),
+					expect.stringContaining('+MapleMono-Bold'),
+					expect.stringContaining('+MapleMono-Regular')
+				])
+			);
 			const texts: string[] = [];
 			const links: string[] = [];
 			for (let number = 1; number <= doc.numPages; number++) {
@@ -25,25 +35,6 @@ for (const theme of ['dark']) {
 				expect(viewport.height).toBeCloseTo(842, 0);
 				const text = await page.getTextContent();
 				texts.push(text.items.map((item) => ('str' in item ? item.str : '')).join(' '));
-				if (number >= 4 && number < 4 + Math.ceil(resumeProjects.length / 8)) {
-					const projects = resumeProjects.slice((number - 4) * 8, (number - 3) * 8);
-					for (const project of projects)
-						expect(
-							normalize(texts[number - 1]),
-							'Projects must share their assigned page'
-						).toContain(normalize(project.title));
-					if (projects.length === 8) {
-						const lastTitle = text.items.find(
-							(item) => 'str' in item && normalize(item.str) === normalize(projects[7].title)
-						);
-						expect(lastTitle, 'The final row must remain visible').toBeDefined();
-						if (lastTitle && 'transform' in lastTitle)
-							expect(
-								viewport.height - lastTitle.transform[5],
-								'The last project row should appear in the lower half of the page'
-							).toBeGreaterThan(viewport.height * 0.55);
-					}
-				}
 				links.push(
 					...(await page.getAnnotations()).map((annotation) => annotation.url).filter(Boolean)
 				);
@@ -56,8 +47,8 @@ for (const theme of ['dark']) {
 					contentType: 'image/png'
 				});
 				const geometry = metadata[number - 1];
-				expect(geometry.paper).toBe('#111');
-				expect(geometry.bodyFont).toContain('Helvetica');
+				expect(geometry.paper).toBe(theme === 'dark' ? 'rgb(17, 17, 17)' : 'rgb(255, 255, 255)');
+				expect(geometry.bodyFont).toContain('Inter');
 				expect(geometry.headingFont).toContain('Maple Mono');
 				const reference = await readFile(`.resume-artifacts/${geometry.background}`);
 				const background = PNG.sync.read(reference);
@@ -71,30 +62,46 @@ for (const theme of ['dark']) {
 					`${theme} page ${number}: ${JSON.stringify(difference)}`
 				).toBeLessThan(0.002);
 			}
-			expect(texts[0]).toContain('About');
-			expect(texts[1]).toContain('Experience');
-			expect(texts[2]).toContain('Experience, continued.');
-			expect(texts[3]).toContain('Selected work');
-			expect(texts.at(-2)).toContain('Skills');
-			expect(texts.at(-1)).toContain('Education & recognition');
-			const text = normalize(texts.join(' '));
+			const pages = texts.map(normalize);
+			expect(pages[0]).toMatch(/Professionalexperience.*FeedMe.*Mercedes-Benz.*RevenueMonster/i);
+			expect(pages[1]).toMatch(
+				/Experience,continued.*iFAST.*Skills&languages.*Independentprojects.*Recognition.*Education/i
+			);
+			const text = pages.join('');
+			expect(pages[0]).toContain(normalize(content.resume.specialty));
+			expect(pages[0]).toContain(normalize(content.resume.summary));
 			for (const job of content.workExperience) {
+				if (job.earlyCareer) {
+					expect(text).not.toContain(normalize(job.company));
+					continue;
+				}
 				expect(text).toContain(normalize(job.company));
-				for (const line of job.description) expect(text).toContain(normalize(line));
+				expect(text).toContain(normalize(job.position));
+				for (const technology of job.technologies) expect(text).toContain(normalize(technology));
+				for (const line of job.resumeHighlights ?? job.description)
+					expect(text).toContain(normalize(line));
 			}
 			for (const project of resumeProjects) {
-				expect(text).toContain(normalize(project.title));
-				expect(text).toContain(normalize(project.description));
+				expect(pages[1]).toContain(normalize(project.title));
+				expect(pages[1]).toContain(normalize(project.resumeDescription ?? project.description));
+				for (const app of project.apps ?? []) {
+					const link = app.liveUrl ?? app.storeUrl;
+					if (link) expect(links).toContain(new URL(link).href);
+				}
 			}
 			for (const project of content.projects.filter((project) => !project.includeInResume)) {
-				expect(text, 'Website-only project must not change the resume').not.toContain(
-					normalize(project.title)
-				);
+				expect(pages[1]).not.toContain(normalize(project.description));
 			}
-			for (const education of content.education)
-				expect(text).toContain(normalize(education.degree));
+			const degree = content.education[0];
+			expect(pages[1]).toContain(normalize(degree.degree));
+			expect(pages[1]).toContain(normalize(degree.gpa!));
 			for (const group of content.skills)
-				for (const skill of group.skills) expect(text).toContain(normalize(skill));
+				for (const skill of group.skills) expect(pages[1]).toContain(normalize(skill));
+			for (const activity of content.activities) {
+				expect(pages[1]).toContain(normalize(activity.resumeDescription ?? activity.description));
+				expect(links).toContain(activity.url);
+			}
+			expect(links).toContain(content.personalInfo.website);
 			expect(text).toContain(normalize(content.personalInfo.name));
 			expect(links).toContain(`mailto:${content.personalInfo.email}`);
 			expect(links).toContain(content.personalInfo.linkedin);
@@ -105,16 +112,41 @@ for (const theme of ['dark']) {
 	});
 }
 
+test('both themes use the same text, type and links on each page', async () => {
+	async function extract(filename: string) {
+		const doc = await readPdf(await readFile(`private/output/${filename}`));
+		try {
+			const pages = [];
+			for (let number = 1; number <= doc.numPages; number++) {
+				const page = await doc.getPage(number);
+				const { items, styles } = await page.getTextContent();
+				pages.push({
+					lines: items.flatMap((item) =>
+						'str' in item && item.str.trim()
+							? [[item.str, styles[item.fontName].fontFamily, item.height, item.transform]]
+							: []
+					),
+					links: (await page.getAnnotations()).map((annotation) => annotation.url).sort()
+				});
+			}
+			return pages;
+		} finally {
+			await doc.cleanup();
+		}
+	}
+	expect(await extract('resume-dark.pdf')).toEqual(await extract('resume.pdf'));
+});
+
 test('surface comparison detects a horizontal band regression', async () => {
-	const metadata = JSON.parse(await readFile('.resume-artifacts/dark.json', 'utf8'));
+	const metadata = JSON.parse(await readFile('.resume-artifacts/light.json', 'utf8'));
 	const geometry = metadata[0];
 	const reference = await readFile(`.resume-artifacts/${geometry.background}`);
 	const image = PNG.sync.read(reference);
-	// Simulate an unwanted bright strip on the dark page.
+	// Simulate an unwanted dark strip on the white page.
 	for (let y = 300; y < 348; y++) {
 		for (let x = 20; x < image.width - 20; x++) {
 			const offset = (y * image.width + x) * 4;
-			for (let channel = 0; channel < 3; channel++) image.data[offset + channel] = 255;
+			for (let channel = 0; channel < 3; channel++) image.data[offset + channel] = 0;
 		}
 	}
 	const difference = compareSurfaces(PNG.sync.write(image), reference, geometry);

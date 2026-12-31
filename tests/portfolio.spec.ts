@@ -36,7 +36,7 @@ for (const theme of ['light', 'dark'] as const) {
 				await expect(page.locator('#projects')).toContainText(project.title);
 			await expect(
 				page.getByRole('link', { name: 'Download resume (PDF)', exact: true })
-			).toHaveAttribute('download', content.resume.filename);
+			).toHaveAttribute('download', content.resume.filenames[theme]);
 			await expect(page.locator('#resume-pdf')).toHaveCount(0);
 			await expect(page.locator('#education, a[href="#education"]')).toHaveCount(0);
 			expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
@@ -49,7 +49,7 @@ for (const theme of ['light', 'dark'] as const) {
 	}
 }
 
-test('only the configured PDF is public; renderer and private files remain isolated', async ({
+test('only the configured PDFs are public; renderer and private files remain isolated', async ({
 	request
 }) => {
 	for (const path of [
@@ -66,7 +66,9 @@ test('only the configured PDF is public; renderer and private files remain isola
 		expect(response.status(), `${path} must not be accessible`).toBe(404);
 	}
 	const files = await readdir('build', { recursive: true });
-	expect(files.filter((file) => /\.pdf$/i.test(file))).toEqual([content.resume.filename]);
+	expect(files.filter((file) => /\.pdf$/i.test(file)).sort()).toEqual(
+		Object.values(content.resume.filenames).sort()
+	);
 	expect(files.filter((file) => /(^|\/)private(\/|$)/.test(file))).toEqual([]);
 });
 
@@ -96,7 +98,7 @@ test('public content and contact work without JavaScript', async ({ browser, bas
 	).toHaveAttribute('href', content.personalInfo.linkedin);
 	await expect(
 		page.getByRole('link', { name: 'Download resume (PDF)', exact: true })
-	).toHaveAttribute('download', content.resume.filename);
+	).toHaveAttribute('download', content.resume.filenames.light);
 	await context.close();
 });
 
@@ -441,20 +443,41 @@ test('app previews and store links remain available without JavaScript', async (
 	await context.close();
 });
 
-test('resume button downloads the generated dark PDF directly', async ({ page, request }) => {
-	const response = await request.get(`/${content.resume.filename}`);
-	expect(response.status()).toBe(200);
-	expect(response.headers()['content-type']).toContain('application/pdf');
-	const published = await response.body();
-	expect(published.subarray(0, 5).toString()).toBe('%PDF-');
-	const original = await readFile(`build/${content.resume.filename}`);
-	const hash = (bytes: Buffer) => createHash('sha256').update(bytes).digest('hex');
-	expect(hash(published)).toBe(hash(original));
+test('resume downloads follow theme changes and the saved preference', async ({
+	page,
+	request
+}) => {
+	await page.emulateMedia({ colorScheme: 'dark' });
 	await page.goto('/');
-	const downloadPromise = page.waitForEvent('download');
-	await page.getByRole('link', { name: 'Download resume (PDF)', exact: true }).click();
-	const download = await downloadPromise;
-	expect(download.suggestedFilename()).toBe(content.resume.filename);
-	expect(await download.failure()).toBeNull();
-	expect(hash(await readFile((await download.path())!))).toBe(hash(published));
+	const link = page.getByRole('link', { name: 'Download resume (PDF)', exact: true });
+	const toggle = page.getByRole('button', { name: 'Toggle theme' });
+	const hash = (bytes: Buffer) => createHash('sha256').update(bytes).digest('hex');
+
+	async function checkDownload(theme: 'light' | 'dark') {
+		const filename = content.resume.filenames[theme];
+		await expect(link).toHaveAttribute('href', `/${filename}`);
+		await expect(link).toHaveAttribute('download', filename);
+		const response = await request.get(`/${filename}`);
+		expect(response.status()).toBe(200);
+		expect(response.headers()['content-type']).toContain('application/pdf');
+		const exported = await readFile(
+			theme === 'dark' ? 'private/output/resume-dark.pdf' : 'private/output/resume.pdf'
+		);
+		expect(exported.subarray(0, 5).toString()).toBe('%PDF-');
+		expect(hash(await response.body())).toBe(hash(exported));
+		const pending = page.waitForEvent('download');
+		await link.click();
+		const download = await pending;
+		expect(download.suggestedFilename()).toBe(filename);
+		expect(await download.failure()).toBeNull();
+		expect(hash(await readFile((await download.path())!))).toBe(hash(exported));
+	}
+
+	await checkDownload('dark');
+	await toggle.click();
+	await checkDownload('light');
+	await page.reload({ waitUntil: 'networkidle' });
+	await checkDownload('light');
+	await toggle.click();
+	await checkDownload('dark');
 });

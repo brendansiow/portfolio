@@ -11,7 +11,7 @@ const server = await preview({ preview: { host: '127.0.0.1', port: 4400, strictP
 let browser;
 try {
 	browser = await chromium.launch();
-	const page = await browser.newPage();
+	const page = await browser.newPage({ colorScheme: 'light' });
 	const failures = [];
 	page.on('pageerror', (error) => failures.push(error.message));
 	page.on('response', (response) => {
@@ -29,11 +29,22 @@ try {
 	});
 	assert.deepEqual(failures, []);
 	const downloadLink = page.getByRole('link', { name: 'Download resume (PDF)', exact: true });
-	assert.equal(await downloadLink.getAttribute('href'), `${base}/${content.resume.filename}`);
-	const pdf = await page.request.get(`${origin}${base}/${content.resume.filename}`);
-	assert.equal(pdf.status(), 200);
-	assert((await pdf.body()).subarray(0, 5).toString() === '%PDF-');
-	for (const path of ['/resume', '/resume.pdf', '/private/output/resume.pdf']) {
+	for (const theme of ['light', 'dark']) {
+		if (theme === 'dark') await page.getByRole('button', { name: 'Toggle theme' }).click();
+		const filename = content.resume.filenames[theme];
+		assert.equal(await downloadLink.getAttribute('href'), `${base}/${filename}`);
+		assert.equal(await downloadLink.getAttribute('download'), filename);
+		const pdf = await page.request.get(`${origin}${base}/${filename}`);
+		assert.equal(pdf.status(), 200);
+		assert((await pdf.body()).subarray(0, 5).toString() === '%PDF-');
+	}
+	for (const path of [
+		'/resume',
+		'/resume.pdf',
+		'/resume-dark.pdf',
+		'/private/output/resume.pdf',
+		'/private/output/resume-dark.pdf'
+	]) {
 		const response = await page.request.get(`${origin}${base}${path}`);
 		assert.equal(response.status(), 404, `Private resume exposed: ${path}`);
 	}

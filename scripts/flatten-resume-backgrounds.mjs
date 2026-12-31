@@ -37,7 +37,7 @@ export async function flattenResumeBackgrounds(page, theme) {
 				width: bounds.width,
 				height: bounds.height,
 				masks,
-				paper: getComputedStyle(document.documentElement).getPropertyValue('--paper').trim(),
+				paper: getComputedStyle(element).backgroundColor,
 				bodyFont: getComputedStyle(element).fontFamily,
 				headingFont: getComputedStyle(element.querySelector('h1, h2')).fontFamily
 			};

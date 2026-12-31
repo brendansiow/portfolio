@@ -48,12 +48,13 @@ npm run build
 npm run preview
 ```
 
-`npm run build` generates the dark resume, prepares its public copy, and builds
+`npm run build` generates the resume, prepares its public copy, and builds
 the website in `build/`. The deployment workflow publishes that directory,
-including the PDF named by `resume.filename` in the shared JSON.
+including both PDFs named by `resume.filenames` in the shared JSON. The download follows the active site theme and defaults to light without JavaScript.
 
-`npm run dev` also prepares the download before starting Vite. Run
-`npm run prepare:resume` to refresh it after editing data during a dev session.
+`npm run dev` generates both PDFs at startup and refreshes them whenever you save
+`src/lib/content/portfolio.json`. Wait for “Light and dark resumes updated.” in the
+terminal before opening the new files.
 
 ### Resume export
 
@@ -62,18 +63,18 @@ npx playwright install chromium # once per machine
 npm run build:pdf
 ```
 
-This explicitly starts a separate renderer bound to `127.0.0.1`, generates a dark
-resume in `private/output/resume.pdf`, and stops the renderer. The renderer lives outside the website's route tree. Outputs are
-Git-ignored. `npm run build:pdf` only exports this local file.
-`npm run prepare:resume` additionally copies it to `static/` using `resume.filename`,
-making it available as the public download and including it in subsequent builds.
-Generated copies are Git-ignored; CI recreates the public PDF for each deployment. Use `RESUME_PORT=4322 npm run build:pdf` if port 4321 is busy.
+The local renderer runs on `127.0.0.1` outside the website's route tree.
+It exports `private/output/resume.pdf` and `private/output/resume-dark.pdf`
+from the same content, then stops. The dark version uses the portfolio's dark theme.
+`npm run prepare:resume` copies both PDFs to `static/` using `resume.filenames`,
+making them available for download in subsequent builds.
+Generated copies are Git-ignored; CI recreates both public PDFs for each deployment. Use `RESUME_PORT=4322 npm run build:pdf` if port 4321 is busy.
 
-The dark-only resume follows the portfolio's monochrome glass cards, Maple Mono headings,
-and Helvetica body text. Each section starts on a separate A4 page: About,
-Experience (two pages), Selected Work, Skills, and Education & recognition.
-Professional and early career roles, all skill groups, and education entries
-come from the shared JSON. Projects use `includeInResume: true`.
+The two-page A4 resume uses Inter and Maple Mono. Recent roles lead the first
+page. Earlier professional experience, skills, independent projects, recognition
+and the degree follow on page two. Edit `resume.specialty`, `resume.summary`, job `resumeHighlights`
+and project `resumeDescription` in the shared JSON. Select projects with
+`includeInResume: true`. The renderer falls back to the website descriptions.
 
 The exporter checks each sheet for overflow before writing the PDF. Decoration
 is flattened to avoid transparency seams while text remains selectable and links
@@ -93,16 +94,15 @@ npm run test:resume:report  # local-only report with rendered resume pages
 Public tests cover mobile and desktop, both themes, shared content, missing local
 assets, browser errors, overflow, theme persistence, and no-JavaScript contact.
 They also require old resume URLs and private output paths to return 404, and
-verify that only the configured public PDF is present, with no private folders.
+verify that only the two configured public PDFs are present, with no private folders.
 The download test checks the PDF response, filename, and actual downloaded bytes.
 
 Local PDF tests check A4 pagination, section order, extractable content, links,
 and rendered surfaces. The test report includes previews for layout review.
 
-Public CI generates the dark PDF for download, then runs public portfolio tests.
+Public CI generates the PDF for download, then runs public portfolio tests.
 The separate PDF visual-test suite remains opt-in. Renderer sources, temporary
-decoration, and private test reports are never deployed. The only published
-resume file is the generated copy selected by `resume.filename`.
+decoration, and private test reports are never deployed. The published files are selected by `resume.filenames.light` and `resume.filenames.dark`.
 
 ## Design and navigation
 
