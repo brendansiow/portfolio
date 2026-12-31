@@ -30,7 +30,7 @@
 			"companyUrl": "https://www.feedme.ai/",
 			"companyLogo": "assets/logos/feedme.png",
 			"earlyCareer": false,
-			"technologies": ["ISO 8583", "Redis", "OpenTelemetry", "TypeScript", "Hermes"],
+			"technologies": ["Redis", "OpenTelemetry", "TypeScript", "Hermes"],
 			"description": [
 				"Build payment systems for F&B merchants in Malaysia, Singapore, Thailand, Indonesia, and Australia.",
 				"Integrated more than 12 payment acquirers, including Maybank, NETS, Fiuu, Ksher and Tyro, across QR payments, online checkout, card terminals and SoftPOS. Used ISO 8583 for card transaction messages.",
