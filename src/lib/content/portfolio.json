@@ -422,7 +422,7 @@
 	"skills": [
 		{
 			"category": "Backend & APIs",
-			"skills": ["Golang", "Node.js", "Java", "Claude Code", "OpenAI Codex", "Hermes"]
+			"skills": ["Golang", "Node.js", "Java", "gRPC", "Hermes", "MCP"]
 		},
 		{
 			"category": "Data & Observability",
