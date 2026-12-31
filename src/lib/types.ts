@@ -17,7 +17,6 @@ export interface PersonalInfo {
 	shortLocation: string;
 	initials: string;
 	focus: string[];
-	availability: string;
 }
 
 export interface WorkExperience {

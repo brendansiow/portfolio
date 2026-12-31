@@ -20,7 +20,6 @@
 			<span class="contact-email">{data.email}</span>
 		</div>
 		<div class="contact-aside">
-			<p class="contact-status"><span class="dot"></span>{data.availability}</p>
 			<p class="contact-note">
 				Based in {data.shortLocation}. Happy to talk about payments, backend systems, or product
 				engineering.

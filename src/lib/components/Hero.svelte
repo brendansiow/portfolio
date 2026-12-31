@@ -16,7 +16,6 @@
 			<p class="eyebrow"><span class="dot"></span>{data.title} · Kuala Lumpur</p>
 			<h1>{data.headlineLead} <span class="faint">{data.headlineAccent}</span></h1>
 			<p class="intro">{data.heroSummary}</p>
-			<p class="hero-status"><span class="dot"></span>{data.availability}</p>
 			<div class="actions">
 				<a class="button primary" href="#experience"
 					>View experience <ArrowUpRight size={18} aria-hidden="true" /></a

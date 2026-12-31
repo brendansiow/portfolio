@@ -315,29 +315,12 @@ p {
 	margin: 0;
 	color: var(--muted);
 }
-.hero-status {
-	display: inline-flex;
-	align-items: center;
-	gap: 9px;
-	margin: 22px 0 0;
-	padding: 7px 12px;
-	border: 1px solid var(--line);
-	border-radius: 24px;
-	background: var(--glass);
-	color: var(--ink);
-	font: 500 12px/1.5 var(--mono);
-}
-.hero-status .dot {
-	width: 7px;
-	height: 7px;
-	box-shadow: 0 0 0 3px color-mix(in srgb, var(--ink) 14%, transparent);
-}
 .actions {
 	display: flex;
 	align-items: center;
 	flex-wrap: wrap;
 	gap: 12px;
-	margin-top: 28px;
+	margin-top: 32px;
 }
 .button {
 	display: inline-flex;
@@ -1062,15 +1045,6 @@ footer a:hover {
 	padding-left: 32px;
 	border-left: 1px solid var(--line);
 }
-.contact-section .contact-status {
-	display: inline-flex;
-	align-items: center;
-	gap: 9px;
-	font: 500 11px/1.6 var(--mono);
-	letter-spacing: 0.06em;
-	text-transform: uppercase;
-	color: var(--ink);
-}
 .contact-section .contact-note {
 	font-size: 14px;
 	line-height: 1.65;
@@ -1299,12 +1273,9 @@ footer a {
 	.intro {
 		font-size: 17px;
 	}
-	.hero-status {
-		margin-top: 18px;
-	}
 	.actions {
 		gap: 12px;
-		margin-top: 24px;
+		margin-top: 28px;
 	}
 	.button {
 		padding-inline: 20px;
