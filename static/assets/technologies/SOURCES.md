@@ -13,7 +13,7 @@ OpenSearch and NGXS are brightened on dark surfaces for visibility.
   SvelteKit respectively.
   Brand fill colors come from
   `https://raw.githubusercontent.com/simple-icons/simple-icons/develop/data/simple-icons.json`.
-- Flutter, Kubernetes, PostgreSQL, React, MySQL, Java, Hibernate, Jenkins, Angular, Spring, Svelte, and TypeScript
+- Flutter, Kubernetes, PostgreSQL, React, React Native, MySQL, Java, Hibernate, Jenkins, Angular, Spring, Svelte, and TypeScript
   reuse the existing full-color SVG assets under `static/assets/skills/`.
 - NGXS uses its official SVG wordmark.
   https://raw.githubusercontent.com/ngxs/store/master/docs/assets/ngxs-horizontal.svg

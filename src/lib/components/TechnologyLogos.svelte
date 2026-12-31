@@ -13,6 +13,7 @@
 		Kubernetes: 'skills/kubernetes',
 		PostgreSQL: 'skills/postgresql',
 		React: 'skills/react',
+		'React Native': 'skills/react',
 		MySQL: 'skills/mysql',
 		Java: 'skills/java',
 		'Spring Boot': 'technologies/springboot',

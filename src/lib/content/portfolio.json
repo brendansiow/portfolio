@@ -30,17 +30,18 @@
 			"companyUrl": "https://www.feedme.ai/",
 			"companyLogo": "assets/logos/feedme.png",
 			"earlyCareer": false,
-			"technologies": ["Redis", "OpenTelemetry"],
+			"technologies": ["ISO 8583", "Redis", "OpenTelemetry"],
 			"description": [
 				"Build payment systems for F&B merchants in Malaysia, Singapore, Thailand, Indonesia, and Australia.",
-				"Integrated more than 12 payment acquirers across QR payments, online checkout, card terminals, and SoftPOS.",
+				"Integrated more than 12 payment acquirers across QR payments, online checkout, card terminals and SoftPOS. Used ISO 8583 for card transaction messages.",
 				"Designed a unified checkout model across point-of-sale systems, kiosks, and online ordering.",
 				"Automated merchant onboarding with dynamic forms, e-signatures, document checks, and PDF agreements.",
-				"Built a merchant financing platform covering ledgers, repayments, settlement, and AI underwriting; the platform is pre-launch."
+				"Built a merchant financing platform covering ledgers, repayments, settlement, and AI underwriting; the platform is pre-launch.",
+				"Built a payment agent that helps the operations team investigate payment issues directly in chat."
 			],
 			"resumeHighlights": [
 				"Designed a shared checkout model for point-of-sale systems, self-service kiosks and online orders in Malaysia, Singapore, Thailand, Indonesia and Australia.",
-				"Integrated more than 12 payment acquirers to support online checkout, QR payments, card terminals and SoftPOS.",
+				"Integrated more than 12 payment acquirers for QR payments, online checkout, terminals and SoftPOS. Used ISO 8583 for card transaction messages.",
 				"Automated merchant onboarding with dynamic forms, document checks, electronic signatures and PDF agreement generation.",
 				"Built ledger, repayment and settlement workflows for a pre-launch merchant financing platform with AI-assisted underwriting."
 			]
@@ -54,15 +55,15 @@
 			"companyUrl": "https://www.mercedes-benz.com.my/",
 			"companyLogo": "assets/logos/mercedes-benz-symbol.png",
 			"description": [
-				"Developed and maintained Data Registry and Data Access Manager services for MB.OS.",
+				"Developed and maintained the Data Registry and Data Access Manager services for MB.OS to help teams find vehicle data and control access to it.",
 				"Contributed to EU Data Act compliance through legal metadata and data classification.",
-				"Maintained OpenSearch and search services supporting more than 100 million data records."
+				"Maintained OpenSearch services that let engineering teams search more than 100 million records."
 			],
-			"technologies": ["Hugo Docs"],
+			"technologies": ["Hugo Docs", "AWS", "Terraform", "Helm"],
 			"earlyCareer": false,
 			"resumeHighlights": [
 				"Maintained OpenSearch services that let teams search more than 100 million records for the Mercedes-Benz Operating System (MB.OS).",
-				"Developed the Data Registry and Data Access Manager services so engineering teams could find data and control access to it.",
+				"Developed the Data Registry and Data Access Manager services to help engineers find vehicle data and control access to it.",
 				"Helped classify data and record legal metadata to support EU Data Act compliance."
 			]
 		},
@@ -80,13 +81,13 @@
 				"Maintained the Open API and integration documentation, and supported merchants with technical issues.",
 				"Built a low-code checkout button to simplify payment integration."
 			],
-			"technologies": [],
+			"technologies": ["gRPC", "Alibaba Cloud"],
 			"earlyCareer": false,
 			"companyLogoDark": "assets/logos/revenue-monster-dark.png",
 			"resumeHighlights": [
 				"Integrated Apple Pay, Google Pay and e-wallets into the payment gateway.",
 				"Built a low-code checkout button that merchants could embed in their websites.",
-				"Maintained the merchant and administration portals, the payment API and its documentation. Helped merchants resolve integration issues."
+				"Maintained the merchant and admin portals, Open API and integration guides. Helped merchants diagnose payment integration issues."
 			]
 		},
 		{
@@ -98,16 +99,16 @@
 			"companyUrl": "https://www.ifastcorp.com/",
 			"companyLogo": "assets/logos/ifast-wordmark-sharp.png",
 			"description": [
-				"Developed and maintained investment apps using Flutter and React Native.",
+				"Maintained the iFAST Global Markets app for Hong Kong in React Native and helped migrate FSMOne and iFAST Global Markets to Flutter.",
 				"Led the iFAST Singapore mobile app revamp and maintained its subsequent releases.",
-				"Built internal Angular applications and mobile APIs with Java Spring Boot.",
+				"Built intranet applications with Angular and Java Spring Boot, plus mobile APIs for iFAST Singapore.",
 				"Promoted to Senior IT Specialist in April 2023."
 			],
 			"technologies": ["React Native", "React", "Angular", "Firebase"],
 			"earlyCareer": false,
 			"resumeHighlights": [
 				"Led the iFAST Singapore mobile app revamp and maintained subsequent releases. Promoted to Senior IT Specialist in April 2023.",
-				"Built investment apps in Flutter and React Native, including reusable Flutter components for the FSMOne migration.",
+				"Maintained the iFAST Global Markets app for Hong Kong in React Native and built reusable Flutter components for FSMOne.",
 				"Developed mobile APIs with Java and Spring Boot and automated builds for iFAST Global Markets across the App Store, Google Play and Huawei AppGallery."
 			]
 		},
@@ -198,7 +199,7 @@
 			"id": "feedme-payments",
 			"employerId": "feedme",
 			"title": "Merchant POS payment integration",
-			"description": "Connected merchants’ POS systems to more than 12 payment acquirers across five markets. Integrated online checkout, SoftPOS, card terminals, and QR payments.",
+			"description": "Integrated more than 12 payment acquirers across five markets. Supported QR payments, online checkout, card terminals and SoftPOS, including refunds, webhooks and receipts.",
 			"technologies": ["Golang", "Flutter", "Vue", "Node.js", "MongoDB"],
 			"liveUrl": "https://www.feedme.ai/",
 			"logoUrl": "assets/logos/feedme.png",
@@ -297,8 +298,16 @@
 			"id": "3",
 			"employerId": "3",
 			"title": "iFAST Global Markets (IGM)",
-			"description": "Delivered regional investment apps with Flutter and Java Spring Boot APIs. Automated builds and releases for the App Store, Google Play, and Huawei AppGallery.",
-			"technologies": ["Flutter", "Java", "Spring Boot", "Hibernate", "Jenkins", "CI/CD"],
+			"description": "Maintained the Hong Kong app in React Native and helped migrate iFAST Global Markets to Flutter. Built Java Spring Boot APIs and automated releases for the App Store, Google Play and Huawei AppGallery.",
+			"technologies": [
+				"Flutter",
+				"React Native",
+				"Java",
+				"Spring Boot",
+				"Hibernate",
+				"Jenkins",
+				"CI/CD"
+			],
 			"liveUrl": "https://www.ifastcorp.com/",
 			"logoUrl": "assets/logos/ifast-wordmark-sharp.png",
 			"featured": false,
@@ -410,33 +419,44 @@
 		}
 	],
 	"certificates": [
-		{ "id": "azure", "name": "Microsoft Azure Cloud", "issuer": "Microsoft", "date": "" }
+		{
+			"id": "azure",
+			"name": "Microsoft Azure Cloud",
+			"issuer": "Microsoft",
+			"date": "Feb 2017"
+		}
 	],
 	"skills": [
 		{
 			"category": "Backend & APIs",
-			"skills": ["Golang", "Node.js", "Java", "Spring Boot", "gRPC"]
+			"skills": ["Golang", "Node.js", "Java", "Spring Boot", "gRPC", "Echo", "Microservices"]
 		},
 		{
 			"category": "Data & Observability",
-			"skills": ["SQL", "MongoDB", "Redis", "OpenSearch", "OpenTelemetry"]
+			"skills": ["SQL", "PostgreSQL", "MySQL", "MongoDB", "Redis", "OpenSearch", "OpenTelemetry"]
 		},
 		{
 			"category": "Frontend & Mobile",
-			"skills": ["Flutter", "React Native", "React", "Vue", "Svelte"]
+			"skills": ["Flutter", "React Native", "React", "Vue", "Angular", "SvelteKit", "TypeScript"]
 		},
 		{
 			"category": "Infrastructure & Delivery",
 			"skills": [
 				"Kubernetes",
+				"Docker",
+				"Helm",
+				"Terraform",
+				"AWS",
 				"Azure Event Hubs",
 				"CI/CD",
 				"Jenkins",
-				"Containerization",
 				"Firebase"
 			]
 		},
-		{ "category": "Languages", "skills": ["English", "Chinese", "Malay"] }
+		{
+			"category": "Languages",
+			"skills": ["English", "Chinese", "Malay"]
+		}
 	],
 	"resume": {
 		"specialty": "Backend & Payments",
@@ -449,14 +469,14 @@
 	"activities": [
 		{
 			"id": "vhack-2025",
-			"title": "Vibathon / VHACK 2025",
+			"title": "StarHire · Vibathon / VHACK 2025",
 			"category": "Hackathon",
 			"achievement": "Top 6 finalist",
-			"description": "Built an AI-powered interview practice application at Vibathon / VHACK 2025. The team placed among the top six finalists.",
-			"context": "Interview practice with AI-generated feedback",
-			"resumeDescription": "Co-built an interview practice app that gave candidates AI-generated feedback on their answers.",
-			"highlights": ["AI / NLP", "Interview practice", "Team collaboration"],
-			"url": "https://www.linkedin.com/posts/brendan-siow_vibathon-vibathon-vhack-ugcPost-7373208270867456000-REQn"
+			"description": "Co-built StarHire, an AI tool that analyzes interview transcripts to help hiring managers review candidates’ answers. Our team reached the top six and won a consolation prize.",
+			"context": "AI-assisted interview transcript analysis",
+			"resumeDescription": "Co-built an AI tool that analyzes interview transcripts for hiring managers. Our team won a consolation prize.",
+			"highlights": ["AI / NLP", "Transcript analysis", "Hiring"],
+			"url": "https://www.linkedin.com/feed/update/urn:li:activity:7373208271958044672/"
 		}
 	]
 }
