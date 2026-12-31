@@ -51,6 +51,7 @@ export interface ProjectApp {
 
 export interface Project {
 	id: string;
+	employerId?: string;
 	title: string;
 	description: string;
 	technologies: string[];

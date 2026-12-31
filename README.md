@@ -76,6 +76,10 @@ and the degree follow on page two. Edit `resume.specialty`, `resume.summary`, jo
 and project `resumeDescription` in the shared JSON. Select projects with
 `includeInResume: true`. The renderer falls back to the website descriptions.
 
+Set a company project's `employerId` to the matching `workExperience` entry's `id`.
+The portfolio and both PDFs combine that employer's project technologies with
+any additional tools listed on the job, showing each technology once.
+
 The exporter checks each sheet for overflow before writing the PDF. Decoration
 is flattened to avoid transparency seams while text remains selectable and links
 clickable. Adjust section grouping in `ResumePDF.svelte` as content grows, then

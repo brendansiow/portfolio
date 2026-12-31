@@ -30,7 +30,7 @@
 			"companyUrl": "https://www.feedme.ai/",
 			"companyLogo": "assets/logos/feedme.png",
 			"earlyCareer": false,
-			"technologies": ["Golang", "Redis", "MongoDB", "OpenTelemetry"],
+			"technologies": ["Redis", "OpenTelemetry"],
 			"description": [
 				"Build payment systems for F&B merchants in Malaysia, Singapore, Thailand, Indonesia, and Australia.",
 				"Integrated more than 12 payment acquirers across QR payments, online checkout, card terminals, and SoftPOS.",
@@ -58,15 +58,7 @@
 				"Contributed to EU Data Act compliance through legal metadata and data classification.",
 				"Maintained OpenSearch and search services supporting more than 100 million data records."
 			],
-			"technologies": [
-				"Golang",
-				"Kubernetes",
-				"OpenSearch",
-				"SQL",
-				"Hugo Docs",
-				"Vue",
-				"PostgreSQL"
-			],
+			"technologies": ["Hugo Docs"],
 			"earlyCareer": false,
 			"resumeHighlights": [
 				"Maintained OpenSearch services that let teams search more than 100 million records for the Mercedes-Benz Operating System (MB.OS).",
@@ -88,7 +80,7 @@
 				"Maintained the Open API and integration documentation, and supported merchants with technical issues.",
 				"Built a low-code checkout button to simplify payment integration."
 			],
-			"technologies": ["Golang", "Echo", "React", "Kubernetes", "MySQL"],
+			"technologies": [],
 			"earlyCareer": false,
 			"companyLogoDark": "assets/logos/revenue-monster-dark.png",
 			"resumeHighlights": [
@@ -111,15 +103,7 @@
 				"Built internal Angular applications and mobile APIs with Java Spring Boot.",
 				"Promoted to Senior IT Specialist in April 2023."
 			],
-			"technologies": [
-				"Flutter",
-				"React Native",
-				"React",
-				"Angular",
-				"Spring Boot",
-				"Jenkins",
-				"Firebase"
-			],
+			"technologies": ["React Native", "React", "Angular", "Firebase"],
 			"earlyCareer": false,
 			"resumeHighlights": [
 				"Led the iFAST Singapore mobile app revamp and maintained subsequent releases. Promoted to Senior IT Specialist in April 2023.",
@@ -212,6 +196,7 @@
 		},
 		{
 			"id": "feedme-payments",
+			"employerId": "feedme",
 			"title": "Merchant POS payment integration",
 			"description": "Connected merchants’ POS systems to more than 12 payment acquirers across five markets. Integrated online checkout, SoftPOS, card terminals, and QR payments.",
 			"technologies": ["Golang", "Flutter", "Vue", "Node.js", "MongoDB"],
@@ -222,6 +207,7 @@
 		},
 		{
 			"id": "merchant-financing",
+			"employerId": "feedme",
 			"title": "Merchant financing platform",
 			"description": "Built a merchant financing platform with AI-assisted underwriting, loan ledgers, repayment tracking, and settlement. The platform is pre-launch.",
 			"technologies": ["Golang", "Vue"],
@@ -232,6 +218,7 @@
 		},
 		{
 			"id": "1",
+			"employerId": "1",
 			"title": "Data Registry & Data Access Manager",
 			"description": "Developed MB.OS services for data discovery, legal metadata, and controlled access, with a focus on search performance and EU Data Act compliance.",
 			"technologies": ["Golang", "OpenSearch", "SQL", "Kubernetes", "Vue", "PostgreSQL"],
@@ -242,6 +229,7 @@
 		},
 		{
 			"id": "2",
+			"employerId": "2",
 			"title": "Revenue Monster Payment Platform",
 			"description": "Enhanced merchant tools and gateway integrations, including e-wallets, Apple Pay, Google Pay, reporting, and a low-code checkout flow.",
 			"technologies": ["Golang", "Echo", "React", "Kubernetes", "MySQL"],
@@ -307,6 +295,7 @@
 		},
 		{
 			"id": "3",
+			"employerId": "3",
 			"title": "iFAST Global Markets (IGM)",
 			"description": "Delivered regional investment apps with Flutter and Java Spring Boot APIs. Automated builds and releases for the App Store, Google Play, and Huawei AppGallery.",
 			"technologies": ["Flutter", "Java", "Spring Boot", "Hibernate", "Jenkins", "CI/CD"],
@@ -343,6 +332,7 @@
 		},
 		{
 			"id": "4",
+			"employerId": "3",
 			"title": "FSMOne",
 			"description": "Helped migrate a wealth management app to Flutter, building reusable UI components and moving existing application logic to the new platform.",
 			"technologies": ["Flutter", "Provider"],

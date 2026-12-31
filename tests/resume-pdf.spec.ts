@@ -9,6 +9,13 @@ const content: PortfolioData = data;
 const resumeProjects = content.projects.filter((project) => project.includeInResume);
 const normalize = (text: string) => text.replace(/\s+/g, '');
 
+test('company projects reference a job shown in the resume', () => {
+	const employers = content.workExperience.filter((job) => !job.earlyCareer).map((job) => job.id);
+	for (const project of content.projects) {
+		if (project.employerId) expect(employers, project.title).toContain(project.employerId);
+	}
+});
+
 for (const theme of ['light', 'dark']) {
 	test(`${theme} PDF retains content, links, page geometry and clean surfaces`, async () => {
 		const testInfo = test.info();
@@ -77,9 +84,12 @@ for (const theme of ['light', 'dark']) {
 				}
 				expect(text).toContain(normalize(job.company));
 				expect(text).toContain(normalize(job.position));
-				for (const technology of job.technologies) expect(text).toContain(normalize(technology));
-				for (const line of job.resumeHighlights ?? job.description)
-					expect(text).toContain(normalize(line));
+				const highlights = job.resumeHighlights ?? job.description;
+				const projects = content.projects.filter((project) => project.employerId === job.id);
+				const stack = new Set(projects.flatMap((project) => project.technologies));
+				for (const technology of job.technologies) stack.add(technology);
+				// Check the stack directly after this role's bullets, even if a skill appears elsewhere.
+				expect(text).toContain(normalize(highlights.join('') + [...stack].join(' · ')));
 			}
 			for (const project of resumeProjects) {
 				expect(pages[1]).toContain(normalize(project.title));
