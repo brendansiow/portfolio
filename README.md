@@ -80,7 +80,8 @@ and project `resumeDescription` in the shared JSON. Select projects with
 
 Set a company project's `employerId` to the matching `workExperience` entry's `id`.
 The portfolio and both PDFs combine that employer's project technologies with
-any additional tools listed on the job, showing each technology once.
+any additional tools listed on the job, showing each technology once and only
+when it also appears in the shared skills list.
 
 The exporter checks each sheet for overflow before writing the PDF. Decoration
 is flattened to avoid transparency seams while text remains selectable and links

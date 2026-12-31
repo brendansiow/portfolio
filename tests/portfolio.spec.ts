@@ -72,6 +72,13 @@ test('only the configured PDFs are public; renderer and private files remain iso
 	expect(files.filter((file) => /(^|\/)private(\/|$)/.test(file))).toEqual([]);
 });
 
+test('company technology tags stay within listed skills', async ({ page }) => {
+	await page.goto('/');
+	const listedSkills = new Set(content.skills.flatMap((group) => group.skills));
+	for (const tag of await page.locator('#experience .work-tags span').allTextContents())
+		expect(listedSkills.has(tag), tag).toBe(true);
+});
+
 test('theme toggle persists after reload', async ({ page }) => {
 	await page.addInitScript(() => localStorage.setItem('theme', 'light'));
 	await page.goto('/');

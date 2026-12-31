@@ -86,8 +86,12 @@ for (const theme of ['light', 'dark']) {
 				expect(text).toContain(normalize(job.position));
 				const highlights = job.resumeHighlights ?? job.description;
 				const projects = content.projects.filter((project) => project.employerId === job.id);
-				const stack = new Set(projects.flatMap((project) => project.technologies));
-				for (const technology of job.technologies) stack.add(technology);
+				const listedSkills = new Set(content.skills.flatMap((group) => group.skills));
+				const stack = new Set(
+					[...projects.flatMap((project) => project.technologies), ...job.technologies].filter(
+						(technology) => listedSkills.has(technology)
+					)
+				);
 				// Check the stack directly after this role's bullets, even if a skill appears elsewhere.
 				expect(text).toContain(normalize(highlights.join('') + [...stack].join(' · ')));
 			}
