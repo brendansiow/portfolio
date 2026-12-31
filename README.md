@@ -120,7 +120,7 @@ Helvetica Neue / Helvetica body text (with Arial as a fallback). Color
 is reserved for company logos and app screenshots. All logo artwork is served locally; origins and
 theme variants are recorded in `static/assets/logos/SOURCES.md`.
 
-The floating header links to About, Work, Experience, Skills, Activity,
+The floating header links to About, Experience, Work, Skills, Activity,
 and Contact. On smaller screens these links move into a native disclosure menu
 that works without JavaScript. With JavaScript, it closes after navigation and
 supports Escape and active section tracking. Theme preference persists locally,

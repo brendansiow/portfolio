@@ -18,10 +18,10 @@
 		experience={portfolioData.workExperience}
 		resumeFilename={portfolioData.resume.filenames[$theme]}
 	/>
-	<section id="projects" tabindex="-1"><Projects data={portfolioData.projects} /></section>
 	<section id="experience" tabindex="-1">
 		<Experience data={portfolioData.workExperience} />
 	</section>
+	<section id="projects" tabindex="-1"><Projects data={portfolioData.projects} /></section>
 	<section id="skills" tabindex="-1"><Skills data={portfolioData.skills} /></section>
 	<section id="activity" tabindex="-1"><Activity /></section>
 	<section id="contact" tabindex="-1"><Contact data={portfolioData.personalInfo} /></section>

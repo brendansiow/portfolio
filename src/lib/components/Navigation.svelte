@@ -5,8 +5,8 @@
 	import { portfolioData } from '$lib/data';
 	const links = [
 		{ id: 'about', label: 'About' },
-		{ id: 'projects', label: 'Work' },
 		{ id: 'experience', label: 'Experience' },
+		{ id: 'projects', label: 'Work' },
 		{ id: 'skills', label: 'Skills' },
 		{ id: 'activity', label: 'Activity' },
 		{ id: 'contact', label: 'Contact' }

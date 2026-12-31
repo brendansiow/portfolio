@@ -92,5 +92,17 @@
         "notes": "Share recap dialog for the local sample tournament."
       }
     ]
+  },
+  {
+    "project": "FeedMe POS payment integration",
+    "listing": "https://www.feedme.ai/product/pos/features",
+    "retrieved": "2026-12-31",
+    "notes": "Public FeedMe POS product page preview video frame showing the payment screen, captured at 1330 x 1006.",
+    "images": [
+      {
+        "file": "assets/projects/feedme/pos-payment.jpg",
+        "source": "https://www.feedme.ai/product/pos/features"
+      }
+    ]
   }
 ]

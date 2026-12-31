@@ -57,7 +57,9 @@ export interface Project {
 	technologies: string[];
 	githubUrl?: string;
 	liveUrl?: string;
+	linkLabel?: string;
 	imageUrl?: string;
+	imageAlt?: string;
 	logoUrl?: string;
 	logoDarkUrl?: string;
 	storeUrl?: string;

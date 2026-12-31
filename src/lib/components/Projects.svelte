@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { base } from '$app/paths';
 	import AppProject from '$lib/components/AppProject.svelte';
 	import CompanyLogo from '$lib/components/CompanyLogo.svelte';
 	import TechnologyLogos from '$lib/components/TechnologyLogos.svelte';
@@ -13,7 +14,7 @@
 <div class="shell section">
 	<div class="section-head">
 		<div>
-			<span class="eyebrow">01 / Selected work</span>
+			<span class="eyebrow">02 / Selected work</span>
 			<h2>Software for real-world problems.</h2>
 		</div>
 	</div>
@@ -28,16 +29,29 @@
 					{/if}
 				</div>
 				<h3>{project.title}</h3>
-				<p class="case-description">{project.description}</p>
+				<div class="case-body" class:has-media={project.imageUrl}>
+					<p class="case-description">{project.description}</p>
+					{#if project.imageUrl}<figure class="case-media">
+							<img
+								src={`${base}/${project.imageUrl}`}
+								alt={project.imageAlt ?? `${project.title} preview`}
+								width="1330"
+								height="1006"
+								loading="lazy"
+								decoding="async"
+							/>
+						</figure>{/if}
+				</div>
 				<div class="case-bottom">
 					<TechnologyLogos technologies={project.technologies} />
 					{#if project.liveUrl}<a
 							class="case-link"
-							aria-label={`${project.title}: company website (opens in a new tab)`}
+							aria-label={`${project.title}: ${project.linkLabel ?? 'company website'} (opens in a new tab)`}
 							href={project.liveUrl}
 							target="_blank"
 							rel="noopener noreferrer"
-							>Company website <ArrowUpRight size={16} aria-hidden="true" /></a
+							>{project.linkLabel ?? 'Company website'}
+							<ArrowUpRight size={16} aria-hidden="true" /></a
 						>{/if}
 					{#if project.appStoreUrl}<a
 							href={project.appStoreUrl}

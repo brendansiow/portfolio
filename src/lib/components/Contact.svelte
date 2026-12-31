@@ -19,8 +19,15 @@
 			</div>
 			<span class="contact-email">{data.email}</span>
 		</div>
-		<a class="button primary" href={`mailto:${data.email}`}
-			>Email me <ArrowUpRight size={18} aria-hidden="true" /></a
-		>
+		<div class="contact-aside">
+			<p class="contact-status"><span class="dot"></span>{data.availability}</p>
+			<p class="contact-note">
+				Based in {data.shortLocation}. Happy to talk about payments, backend systems, or product
+				engineering.
+			</p>
+			<a class="button primary" href={`mailto:${data.email}`}
+				>Email me <ArrowUpRight size={18} aria-hidden="true" /></a
+			>
+		</div>
 	</div>
 </div>

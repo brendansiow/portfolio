@@ -7,7 +7,7 @@
 <div class="shell section">
 	<div class="section-head">
 		<div>
-			<span class="eyebrow">02 / Experience</span>
+			<span class="eyebrow">01 / Experience</span>
 			<h2>Where I’ve been building.</h2>
 		</div>
 	</div>
