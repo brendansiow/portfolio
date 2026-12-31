@@ -35,8 +35,6 @@
 							<img
 								src={`${base}/${project.imageUrl}`}
 								alt={project.imageAlt ?? `${project.title} preview`}
-								width="1330"
-								height="1006"
 								loading="lazy"
 								decoding="async"
 							/>

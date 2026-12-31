@@ -104,5 +104,16 @@
         "source": "https://www.feedme.ai/product/pos/features"
       }
     ]
+  },
+  {
+    "project": "Financing platform",
+    "retrieved": "2026-12-31",
+    "notes": "Edited from a user-supplied dashboard screenshot. Application ID is redacted; values and chart are illustrative demo data.",
+    "images": [
+      {
+        "file": "assets/projects/feedme/financing-dashboard.jpg",
+        "source": "User-supplied screenshot"
+      }
+    ]
   }
 ]

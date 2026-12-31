@@ -216,6 +216,8 @@
 			"description": "Built a financing platform with AI-assisted underwriting, loan ledgers, repayment tracking, and settlement. The platform is pre-launch.",
 			"technologies": ["Golang", "Vue", "MongoDB"],
 			"liveUrl": "https://www.feedme.ai/",
+			"imageUrl": "assets/projects/feedme/financing-dashboard.jpg",
+			"imageAlt": "Financing platform dashboard with repayment summary and balance chart",
 			"logoUrl": "assets/logos/feedme.png",
 			"featured": true,
 			"includeInResume": false
