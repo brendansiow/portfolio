@@ -430,21 +430,11 @@
 		},
 		{
 			"category": "Frontend & Mobile",
-			"skills": ["Flutter", "React Native", "React", "Vue", "SvelteKit"]
+			"skills": ["Flutter", "React Native", "React", "Vue", "SvelteKit", "PWA"]
 		},
 		{
 			"category": "Infrastructure & Delivery",
-			"skills": [
-				"Kubernetes",
-				"Docker",
-				"Helm",
-				"Terraform",
-				"AWS",
-				"Azure Event Hubs",
-				"Alibaba Cloud",
-				"Datadog",
-				"Jenkins"
-			]
+			"skills": ["Kubernetes", "Docker", "Helm", "AWS", "Azure Event Hubs", "Datadog"]
 		},
 		{
 			"category": "Languages",
