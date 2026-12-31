@@ -53,7 +53,17 @@
 				"Maintained OpenSearch and search services supporting more than 100 million data records.",
 				"Used Azure Event Hubs for event-driven messaging and collaborated across teams using Scrum."
 			],
-			"technologies": ["Golang", "Kubernetes", "OpenSearch", "Azure EventHub", "SQL", "Hugo Docs"],
+			"technologies": [
+				"Golang",
+				"Kubernetes",
+				"OpenSearch",
+				"Azure Event Hubs",
+				"SQL",
+				"Hugo Docs",
+				"Vue",
+				"Datadog",
+				"PostgreSQL"
+			],
 			"earlyCareer": false
 		},
 		{
@@ -70,7 +80,7 @@
 				"Maintained the Open API and integration documentation, and supported merchants with technical issues.",
 				"Built a low-code checkout button to simplify payment integration."
 			],
-			"technologies": ["Golang", "Echo", "Next.js"],
+			"technologies": ["Golang", "Echo", "React", "Kubernetes", "MySQL"],
 			"earlyCareer": false,
 			"companyLogoDark": "assets/logos/revenue-monster-dark.png"
 		},
@@ -195,7 +205,16 @@
 			"id": "1",
 			"title": "Data Registry & Data Access Manager",
 			"description": "Developed MB.OS services for data discovery, legal metadata, and controlled access, with a focus on search performance and EU Data Act compliance.",
-			"technologies": ["Golang", "OpenSearch", "SQL", "Kubernetes"],
+			"technologies": [
+				"Golang",
+				"OpenSearch",
+				"SQL",
+				"Kubernetes",
+				"Vue",
+				"Datadog",
+				"PostgreSQL",
+				"Azure Event Hubs"
+			],
 			"liveUrl": "https://www.mercedes-benz.com.my/",
 			"logoUrl": "assets/logos/mercedes-benz-symbol.png",
 			"featured": true,
@@ -205,7 +224,7 @@
 			"id": "2",
 			"title": "Revenue Monster Payment Platform",
 			"description": "Enhanced merchant tools and gateway integrations, including e-wallets, Apple Pay, Google Pay, reporting, and a low-code checkout flow.",
-			"technologies": ["Golang", "Echo", "Next.js"],
+			"technologies": ["Golang", "Echo", "React", "Kubernetes", "MySQL"],
 			"liveUrl": "https://www.revenuemonster.my/",
 			"storeUrl": "https://play.google.com/store/apps/details?id=my.revenuemonster.merchant",
 			"logoUrl": "assets/logos/revenue-monster.png",
