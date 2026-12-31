@@ -249,9 +249,6 @@
 		align-items: center;
 		gap: 4pt;
 	}
-	nav svg {
-		flex-shrink: 0;
-	}
 	.summary {
 		margin-top: 15pt;
 		border-top: 1.4pt solid var(--divider);

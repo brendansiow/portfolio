@@ -42,7 +42,7 @@
 		disabled?: boolean;
 		onclick?: (event: MouseEvent) => void;
 		children?: import('svelte').Snippet;
-		[key: string]: any;
+		[key: string]: unknown;
 	}
 
 	let {
