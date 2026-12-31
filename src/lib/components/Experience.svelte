@@ -24,7 +24,7 @@
 								{#if job.companyUrl}<a
 										href={job.companyUrl}
 										target="_blank"
-										rel="noopener noreferrer">{job.company} ↗</a
+										rel="noopener noreferrer">{job.company}</a
 									>{:else}{job.company}{/if}
 							</h3>
 							<p>{job.position}</p>

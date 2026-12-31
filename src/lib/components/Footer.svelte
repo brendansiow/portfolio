@@ -13,6 +13,6 @@
 			><Github size={14} aria-hidden="true" />GitHub</a
 		><a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer"
 			><Linkedin size={14} aria-hidden="true" />LinkedIn</a
-		><a href="#top">Back to top ↑</a>
+		><a href="#top">Back to top</a>
 	</div>
 </footer>
