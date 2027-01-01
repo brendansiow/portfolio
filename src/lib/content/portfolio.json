@@ -16,8 +16,8 @@
 		"headlineAccent": "intention.",
 		"shortLocation": "Kuala Lumpur, Malaysia",
 		"initials": "BS",
-		"heroSummary": "I build reliable payment systems and backend services, with a focus on clear APIs and maintainable software.",
-		"aboutSummary": "I build software across fintech, automotive data services, and mobile apps."
+		"heroSummary": "I’ve integrated payments across five markets and maintained search services for over 100 million vehicle data records.",
+		"aboutSummary": "Outside work, I build Topdeck, an offline-first tournament journal for Pokémon TCG players."
 	},
 	"workExperience": [
 		{
@@ -199,7 +199,7 @@
 			"id": "feedme-payments",
 			"employerId": "feedme",
 			"title": "POS payment integration",
-			"description": "Integrated more than 12 payment acquirers across five markets. Supported QR payments, online checkout, card terminals and SoftPOS, including refunds, webhooks and receipts. Built a Payment Agent on Hermes with plugins and integrations for operations to investigate live payment issues in chat.",
+			"description": "I designed a shared checkout for POS systems, kiosks and online orders, integrating more than 12 payment acquirers across five markets.",
 			"technologies": ["Golang", "Flutter", "Vue", "Node.js", "MongoDB"],
 			"liveUrl": "https://www.feedme.ai/product/pos/features",
 			"linkLabel": "FeedMe POS page",
@@ -213,9 +213,8 @@
 			"id": "financing-platform",
 			"employerId": "feedme",
 			"title": "Financing platform",
-			"description": "Built a financing platform with AI-assisted underwriting, loan ledgers, repayment tracking, and settlement. The platform is pre-launch.",
+			"description": "I built the loan ledger, repayment tracking and settlement workflows for a pre-launch financing platform with AI-assisted underwriting.",
 			"technologies": ["Golang", "Vue", "MongoDB"],
-			"liveUrl": "https://www.feedme.ai/",
 			"imageUrl": "assets/projects/feedme/financing-dashboard.jpg",
 			"imageAlt": "Financing platform dashboard with repayment summary and balance chart",
 			"logoUrl": "assets/logos/feedme.png",
@@ -228,7 +227,6 @@
 			"title": "Data Registry & Data Access Manager",
 			"description": "Developed MB.OS services for data discovery, legal metadata, and controlled access, with a focus on search performance and EU Data Act compliance.",
 			"technologies": ["Golang", "OpenSearch", "SQL", "Kubernetes", "Vue", "PostgreSQL"],
-			"liveUrl": "https://www.mercedes-benz.com.my/",
 			"logoUrl": "assets/logos/mercedes-benz-symbol.png",
 			"featured": true,
 			"includeInResume": false
@@ -239,7 +237,6 @@
 			"title": "Revenue Monster Payment Platform",
 			"description": "Enhanced merchant tools and gateway integrations, including e-wallets, Apple Pay, Google Pay, reporting, and a low-code checkout flow.",
 			"technologies": ["Golang", "React", "Kubernetes", "MySQL"],
-			"liveUrl": "https://www.revenuemonster.my/",
 			"storeUrl": "https://play.google.com/store/apps/details?id=my.revenuemonster.merchant",
 			"logoUrl": "assets/logos/revenue-monster.png",
 			"featured": true,

@@ -488,3 +488,55 @@ test('resume downloads follow theme changes and the saved preference', async ({
 	await toggle.click();
 	await checkDownload('dark');
 });
+
+test('mobile hero links to selected work after experience', async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto('/');
+	await page.evaluate(() => document.fonts.ready);
+	await expect(page.locator('.identity-card')).not.toContainText(/payment/i);
+	await expect(page.locator('#experience + #projects')).toHaveCount(1);
+	await expect(page.locator('#experience h2')).toBeInViewport();
+	const primary = page.getByRole('link', { name: 'View selected work' });
+	expect((await primary.boundingBox())!.width).toBe(
+		(await page.locator('.actions').boundingBox())!.width
+	);
+	await primary.click();
+	await expect(page.locator('#projects')).toBeFocused();
+});
+
+test('featured previews stay compact and open the original image', async ({ page }) => {
+	await page.goto('/');
+	for (const project of content.projects.filter((item) => item.featured && item.imageUrl)) {
+		const preview = page.getByRole('link', {
+			name: `View ${project.title} full size (opens in a new tab)`,
+			exact: true
+		});
+		const description = page.getByText(project.description, { exact: true });
+		await preview.scrollIntoViewIfNeeded();
+		await preview.locator('img').evaluate((img: HTMLImageElement) => img.decode());
+		const box = (await preview.boundingBox())!;
+		const copy = (await description.boundingBox())!;
+		const skills = page.locator('.case-card').filter({ has: preview }).locator('.technology-logos');
+		expect(copy.y + copy.height).toBeLessThan(box.y);
+		expect(box.y + box.height).toBeLessThan((await skills.boundingBox())!.y);
+		expect(box.width).toBeLessThan(copy.width * 0.8);
+		expect(box.height).toBeLessThanOrEqual(200);
+		const popup = page.waitForEvent('popup');
+		await preview.click();
+		const image = await popup;
+		await expect(image).toHaveURL(new URL('/' + project.imageUrl, page.url()).href);
+		await image.close();
+	}
+});
+
+test('featured screenshots and technology rows align on tablets', async ({ page }) => {
+	await page.setViewportSize({ width: 768, height: 1024 });
+	await page.goto('/');
+	await page.evaluate(() => document.fonts.ready);
+	for (const selector of ['.case-media', '.case-bottom .technology-logos']) {
+		const rows = page.locator(selector);
+		const first = (await rows.nth(0).boundingBox())!;
+		const second = (await rows.nth(1).boundingBox())!;
+		expect(Math.abs(first.y - second.y)).toBeLessThan(1);
+	}
+});

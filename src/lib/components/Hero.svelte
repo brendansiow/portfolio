@@ -7,7 +7,7 @@
 		experience,
 		resumeFilename
 	}: { data: PersonalInfo; experience: WorkExperience[]; resumeFilename: string } = $props();
-	const current = experience.find((job) => !job.earlyCareer);
+	const current = $derived(experience.find((job) => !job.earlyCareer));
 </script>
 
 <div class="shell" id="top">
@@ -17,8 +17,8 @@
 			<h1>{data.headlineLead} <span class="faint">{data.headlineAccent}</span></h1>
 			<p class="intro">{data.heroSummary}</p>
 			<div class="actions">
-				<a class="button primary" href="#experience"
-					>View experience <ArrowUpRight size={18} aria-hidden="true" /></a
+				<a class="button primary" href="#projects"
+					>View selected work <ArrowUpRight size={18} aria-hidden="true" /></a
 				><a
 					class="button secondary resume-download"
 					href={`${base}/${resumeFilename}`}

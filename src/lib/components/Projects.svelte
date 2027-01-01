@@ -4,7 +4,7 @@
 	import CompanyLogo from '$lib/components/CompanyLogo.svelte';
 	import TechnologyLogos from '$lib/components/TechnologyLogos.svelte';
 	import type { Project } from '$lib/types';
-	import { ArrowUpRight, ChevronDown, Github } from 'lucide-svelte';
+	import { ArrowUpRight, ChevronDown, Github, Expand } from 'lucide-svelte';
 	let { data }: { data: Project[] } = $props();
 	const featured = $derived(data.filter((project) => project.featured));
 	const mobileProjects = $derived(data.filter((project) => project.apps?.length));
@@ -15,7 +15,7 @@
 	<div class="section-head">
 		<div>
 			<span class="eyebrow">02 / Selected work</span>
-			<h2>Software for real-world problems.</h2>
+			<h2>What I’ve built.</h2>
 		</div>
 	</div>
 	<div class="case-grid">
@@ -29,17 +29,24 @@
 					{/if}
 				</div>
 				<h3>{project.title}</h3>
-				<div class="case-body" class:has-media={project.imageUrl}>
-					<p class="case-description">{project.description}</p>
-					{#if project.imageUrl}<figure class="case-media">
-							<img
-								src={`${base}/${project.imageUrl}`}
-								alt={project.imageAlt ?? `${project.title} preview`}
-								loading="lazy"
-								decoding="async"
-							/>
-						</figure>{/if}
-				</div>
+				<p class="case-description">{project.description}</p>
+				{#if project.imageUrl}
+					<a
+						class="case-media"
+						href={`${base}/${project.imageUrl}`}
+						target="_blank"
+						rel="noopener noreferrer"
+						aria-label={`View ${project.title} full size (opens in a new tab)`}
+					>
+						<img
+							src={`${base}/${project.imageUrl}`}
+							alt={project.imageAlt ?? `${project.title} preview`}
+							loading="lazy"
+							decoding="async"
+						/>
+						<span><Expand size={16} aria-hidden="true" /></span>
+					</a>
+				{/if}
 				<div class="case-bottom">
 					<TechnologyLogos technologies={project.technologies} />
 					{#if project.liveUrl}<a

@@ -322,6 +322,31 @@ p {
 	gap: 12px;
 	margin-top: 32px;
 }
+.hero-copy {
+	container-type: inline-size;
+}
+@container (max-width: 575px) {
+	.actions .button {
+		padding-inline: 12px;
+		gap: 10px;
+	}
+}
+@container (max-width: 465px) {
+	.actions {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 10px;
+		margin-top: 22px;
+	}
+	.actions .button {
+		padding-inline: 6px;
+		gap: 8px;
+	}
+	.actions .primary {
+		grid-column: 1/-1;
+		gap: 16px;
+	}
+}
 .button {
 	display: inline-flex;
 	align-items: center;
@@ -506,6 +531,7 @@ p {
 	gap: 20px;
 }
 .case-card {
+	container-type: inline-size;
 	min-width: 0;
 	display: flex;
 	flex-direction: column;
@@ -535,37 +561,59 @@ p {
 	line-height: 1.35;
 	font-weight: 500;
 	letter-spacing: -0.025em;
-	margin: 28px 0 0;
+	margin: 18px 0 0;
 	overflow-wrap: anywhere;
 }
 .case-description {
+	flex-grow: 1;
 	font-size: 16px;
-	line-height: 1.7;
+	line-height: 1.55;
 	color: var(--muted);
-	margin: 18px 0 0;
-}
-.case-body.has-media {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) minmax(150px, 188px);
-	gap: 20px;
-	align-items: start;
+	margin: 10px 0 0;
 }
 .case-media {
-	margin: 18px 0 0;
-	border: 1px solid var(--line);
-	border-radius: 16px;
+	position: relative;
+	align-self: center;
+	margin-top: 22px;
+	height: min(49cqi, 196px);
+	border-radius: 10px;
 	overflow: hidden;
-	background: #f7f7f7;
-	box-shadow: 0 6px 20px var(--shadow);
+	box-shadow: 0 4px 16px var(--shadow);
+	cursor: zoom-in;
 }
 .case-media img {
 	display: block;
-	width: 100%;
-	height: auto;
+	height: 100%;
+	width: auto;
+}
+.case-media span {
+	position: absolute;
+	right: 8px;
+	bottom: 8px;
+	display: grid;
+	place-items: center;
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+	background: var(--button);
+	color: var(--button-text);
+	box-shadow: 0 2px 8px var(--shadow);
+}
+@media (hover: hover) {
+	.case-media:not(:hover, :focus-visible) span {
+		opacity: 0;
+	}
 }
 .case-bottom {
-	margin-top: auto;
-	padding-top: 24px;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	margin-top: 22px;
+	border-top: 1px solid var(--line);
+	padding-top: 10px;
+	min-height: 55px;
 }
 .work-tags {
 	display: flex;
@@ -584,12 +632,8 @@ p {
 .case-link {
 	display: flex;
 	align-items: center;
-	justify-content: space-between;
-	gap: 16px;
-	min-height: 52px;
-	padding-top: 16px;
-	margin-top: 24px;
-	border-top: 1px solid var(--line);
+	gap: 6px;
+	min-height: 44px;
 	font-size: 14px;
 }
 .case-link svg,
@@ -1130,22 +1174,14 @@ footer a {
 		transform: none;
 	}
 	.case-card {
-		padding: 32px;
+		padding: 20px;
 	}
 	.case-card h3 {
-		font-size: 26px;
+		font-size: 21px;
 		max-width: 32ch;
-		margin-top: 24px;
 	}
 	.case-description {
 		max-width: 68ch;
-	}
-	.case-body.has-media {
-		grid-template-columns: 1fr;
-		gap: 0;
-	}
-	.case-media {
-		max-width: 320px;
 	}
 	.experience {
 		grid-template-columns: 150px minmax(0, 1fr);
@@ -1240,7 +1276,7 @@ footer a {
 		padding-top: 96px;
 	}
 }
-@media (max-width: 720px) {
+@media (max-width: 760px) {
 	.case-grid {
 		grid-template-columns: 1fr;
 	}
@@ -1259,43 +1295,57 @@ footer a {
 		font-size: 15px;
 	}
 	.hero {
-		padding-block: 32px 24px;
-		gap: 24px;
+		padding-block: 22px 14px;
+		min-height: 0;
+		gap: 28px;
 	}
 	.hero h1 {
 		font-size: clamp(44px, 11vw, 62px);
-		margin-block: 24px;
+		margin-block: 18px;
 	}
 	.hero .eyebrow {
 		font-size: 10px;
 		letter-spacing: 0.07em;
 	}
 	.intro {
-		font-size: 17px;
-	}
-	.actions {
-		gap: 12px;
-		margin-top: 28px;
+		font-size: 16px;
+		line-height: 1.55;
 	}
 	.button {
 		padding-inline: 20px;
 		gap: 18px;
 	}
 	.hero-art {
-		min-height: 450px;
+		min-height: 0;
 		width: 100%;
-		padding: 20px 6px;
+		padding: 0;
+	}
+	.hero-art::before {
+		inset: 4px 12px;
+		transform: rotate(3deg);
 	}
 	.identity-card {
-		width: min(100%, 360px);
-		padding: 24px;
-		transform: rotate(-2deg);
+		width: 100%;
+		padding: 20px;
+		transform: none;
+		border-radius: 22px;
+	}
+	.identity-top,
+	.identity-card .identity-role {
+		display: none;
 	}
 	.identity-name {
-		font-size: 32px;
+		font-size: 26px;
 	}
 	.identity-card .identity-bio {
+		margin-top: 10px;
 		font-size: 14px;
+		line-height: 1.5;
+	}
+	.identity-current {
+		padding-top: 14px;
+		margin-top: 14px;
+		min-height: 0;
 	}
 	.section {
 		padding-top: 72px;
@@ -1383,16 +1433,6 @@ footer a {
 		white-space: normal;
 		font-size: 13px;
 		line-height: 1.35;
-	}
-	.hero-art {
-		min-height: 440px;
-	}
-	.identity-card {
-		width: 100%;
-		padding: 22px;
-	}
-	.identity-name {
-		font-size: 29px;
 	}
 	.hero .eyebrow {
 		letter-spacing: 0;
